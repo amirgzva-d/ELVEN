@@ -1,0 +1,225 @@
+/* Desktop footer rebuilt to match the supplied Mohajer reference. Mobile footer remains unchanged. */
+@media (min-width: 901px) {
+  .site-footer {
+    position: relative !important;
+    padding: 18px clamp(28px, 4vw, 64px) 0 !important;
+    background:
+      linear-gradient(135deg, transparent 0 5%, rgba(201,163,90,.16) 5.08% 5.2%, transparent 5.28%),
+      linear-gradient(315deg, transparent 0 4%, rgba(201,163,90,.13) 4.08% 4.2%, transparent 4.28%),
+      linear-gradient(180deg, #063d2d 0%, #032b20 100%) !important;
+  }
+  .site-footer::before {
+    display: none !important;
+  }
+  .site-footer .footer-container {
+    width: 100% !important;
+    max-width: 1500px !important;
+    min-height: 112px !important;
+    padding: 0 0 14px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(240px, 1fr) minmax(330px, 1.12fr) minmax(390px, 1.5fr) !important;
+    grid-template-areas: "social contact brand" !important;
+    gap: clamp(24px, 3.2vw, 52px) !important;
+    align-items: center !important;
+  }
+  .site-footer .footer-brand-block {
+    grid-area: brand !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    text-align: right !important;
+    direction: rtl !important;
+    padding: 0 !important;
+  }
+  .site-footer .footer-brand-block .footer-logo {
+    justify-content: flex-start !important;
+    flex-direction: row-reverse !important;
+    gap: 16px !important;
+    margin: 0 0 7px !important;
+  }
+  .site-footer .footer-logo-mark {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #e5c27b !important;
+    border-left: 1px solid rgba(220,185,111,.65) !important;
+    padding-left: 13px !important;
+  }
+  .site-footer .footer-logo-mark svg {
+    width: 42px !important;
+    height: 42px !important;
+    stroke-width: 1.55 !important;
+  }
+  .site-footer .footer-logo-text strong {
+    font-size: clamp(23px, 1.9vw, 31px) !important;
+    line-height: 1.2 !important;
+  }
+  .site-footer .footer-logo-text small {
+    margin-top: 5px !important;
+    font-size: 10px !important;
+    letter-spacing: 3px !important;
+    color: #d7d9c8 !important;
+  }
+  .site-footer .footer-brand-block p {
+    margin: 0 !important;
+    max-width: 600px !important;
+    color: #e2e8dd !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    font-weight: 500 !important;
+  }
+  /* The reference footer contains no Company or Customer Services link columns. */
+  .site-footer .footer-container > .footer-col:not(:last-child) {
+    display: none !important;
+  }
+  .site-footer .footer-container > .footer-col:last-child {
+    grid-area: contact !important;
+    justify-self: stretch !important;
+    align-self: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 0 28px !important;
+    border-right: 1px solid rgba(218,184,111,.65) !important;
+    border-left: 1px solid rgba(218,184,111,.65) !important;
+    text-align: right !important;
+    min-width: 0 !important;
+  }
+  .site-footer .footer-container > .footer-col:last-child > h4 {
+    display: none !important;
+  }
+  .site-footer .footer-contact-item {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 25px !important;
+    margin: 0 !important;
+    padding: 1px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    line-height: 1.35 !important;
+  }
+  .site-footer .footer-contact-item:hover {
+    transform: none !important;
+    background: transparent !important;
+  }
+  .site-footer .footer-contact-item > div {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    min-width: 0 !important;
+  }
+  .site-footer .footer-contact-item div strong {
+    order: 1 !important;
+    font-family: "Poppins", "Vazirmatn", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+    direction: ltr !important;
+  }
+  .site-footer .footer-contact-item div small {
+    order: 2 !important;
+    margin: 0 !important;
+    color: #f0eadb !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+  }
+  .site-footer .footer-contact-item--phone .footer-whatsapp-contact {
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #e6c47b !important;
+    box-shadow: none !important;
+  }
+  .site-footer .footer-contact-item--phone .footer-whatsapp-contact svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke: #e6c47b !important;
+  }
+  .site-footer .footer-contact-item--landline::before,
+  .site-footer .footer-contact-item--email::before {
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    color: #e6c47b !important;
+    font-size: 15px !important;
+    text-align: center !important;
+  }
+  .site-footer .footer-contact-item--landline::before { content: "☎" !important; }
+  .site-footer .footer-contact-item--email::before { content: "✉" !important; }
+  .site-footer .footer-social-links {
+    grid-area: social !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 13px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    direction: ltr !important;
+  }
+  .site-footer .footer-social-caption { display: none !important; }
+  .site-footer .footer-social-link {
+    display: inline-flex !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid rgba(255,255,255,.82) !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+  .site-footer .footer-social-link svg {
+    width: 21px !important;
+    height: 21px !important;
+    color: #fff !important;
+  }
+  .site-footer .footer-bottom {
+    width: 100% !important;
+    max-width: 1500px !important;
+    min-height: 34px !important;
+    padding: 6px 0 !important;
+    margin: 0 auto !important;
+    border-top: 1px solid rgba(218,184,111,.45) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-align: right !important;
+    color: #d4dfd4 !important;
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+  }
+}
