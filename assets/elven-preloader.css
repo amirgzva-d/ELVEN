@@ -1,54 +1,42 @@
+/* ELVEN combined wheat + wordmark preloader */
 #elven-preloader{
   position:fixed;
   inset:0;
   z-index:2147483000;
   display:grid;
   place-items:center;
-  background:#fff;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(201,163,90,.12),transparent 43%),
+    linear-gradient(145deg,#fbfaf5 0%,#f2f4ec 100%);
 }
 
 #elven-preloader .elven-preloader__content{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
+  width:100%;
+  min-height:100%;
+  display:grid;
+  place-items:center;
   padding:24px;
 }
 
-#elven-preloader .elven-preloader__wheat{
-  width:clamp(150px,18vw,210px);
+#elven-preloader .elven-preloader__animation{
+  display:block;
+  width:clamp(220px,32vw,340px);
   height:auto;
-  max-height:230px;
+  max-width:min(82vw,440px);
+  max-height:78svh;
   object-fit:contain;
-  display:block;
 }
 
-#elven-preloader .elven-preloader__text{
-  display:block;
-  margin-top:16px;
-  color:#0F5B3D;
-  font-family:"Poppins",Arial,sans-serif;
-  font-size:14px;
-  font-weight:500;
-  letter-spacing:2.5px;
-  line-height:1.4;
-}
-
-@media(max-width:480px){
-  #elven-preloader .elven-preloader__wheat{
-    width:160px;
-    max-height:195px;
+@media(max-width:600px){
+  #elven-preloader .elven-preloader__animation{
+    width:min(76vw,290px);
+    max-height:72svh;
   }
 }
 
-/* Keep the preloader minimal */
-#elven-preloader .elven-preloader__content > :not(.elven-preloader__wheat):not(.elven-preloader__text){
-  display:none !important;
-}
-
-#elven-preloader .elven-preloader__text{
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
+@media(prefers-reduced-motion:reduce){
+  #elven-preloader .elven-preloader__animation{
+    animation:none !important;
+  }
 }
