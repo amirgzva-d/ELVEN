@@ -801,3 +801,141 @@
     padding-bottom: 48px !important;
   }
 }
+
+
+/* Contact page uses a compact footer structure; keep it visually
+   aligned with the full desktop footer without changing mobile. */
+@media (min-width: 901px) {
+  footer.site-foot.contact-page-expanded-footer {
+    display: grid !important;
+    grid-template-columns: minmax(220px, 1fr) auto minmax(260px, 1fr) !important;
+    align-items: center !important;
+    gap: 24px clamp(24px, 3vw, 52px) !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 112px !important;
+    margin: 0 !important;
+    padding: 24px clamp(28px, 4.2vw, 68px) 16px !important;
+    color: #f7faf6 !important;
+    text-align: right !important;
+    background:
+      radial-gradient(circle at 9% 5%, rgba(201,163,90,.11), transparent 28%),
+      linear-gradient(145deg, #052d22 0%, #032219 60%, #021a14 100%) !important;
+    border-top: 1px solid rgba(201,163,90,.42) !important;
+    box-sizing: border-box !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-direct {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 13px !important;
+    margin: 0 !important;
+    direction: rtl !important;
+    text-align: right !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-direct a {
+    color: #fff !important;
+    font-family: Poppins, Vazirmatn, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 750 !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-direct span {
+    color: #b8cdbf !important;
+    font-family: Vazirmatn, Tahoma, sans-serif !important;
+    font-size: 11px !important;
+    opacity: 1 !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer > .footer-social-links {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    direction: rtl !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .footer-social-caption {
+    display: block !important;
+    flex: 0 0 100% !important;
+    margin: 0 0 2px !important;
+    color: #d8e5dc !important;
+    font-family: Vazirmatn, Tahoma, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .footer-social-link {
+    display: inline-flex !important;
+    flex: 0 0 37px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 37px !important;
+    min-width: 37px !important;
+    height: 37px !important;
+    min-height: 37px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f6faf7 !important;
+    background: rgba(255,255,255,.045) !important;
+    border: 1px solid rgba(218,184,111,.46) !important;
+    border-radius: 11px !important;
+    box-shadow: none !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .footer-social-link svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .footer-social-link[role="img"] {
+    display: none !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-bottom {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #a9c0b2 !important;
+    font-family: Vazirmatn, Tahoma, sans-serif !important;
+    font-size: 10.5px !important;
+    text-align: right !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-bottom a {
+    color: #e1ca92 !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    text-decoration: none !important;
+  }
+
+  footer.site-foot.contact-page-expanded-footer .contact-footer-bottom a:hover {
+    color: #fff !important;
+  }
+}
