@@ -939,3 +939,272 @@
     color: #fff !important;
   }
 }
+
+
+/* =========================================================
+   ELVEN — compact desktop footer, with visible contact details
+   Desktop-only override. Mobile footer styles remain untouched.
+   ========================================================= */
+@media (min-width: 901px) {
+  footer.site-footer {
+    padding: 29px clamp(26px, 4vw, 62px) 14px !important;
+  }
+
+  footer.site-footer > .footer-container {
+    display: grid !important;
+    grid-template-columns:
+      minmax(250px, 1.05fr)
+      minmax(185px, .76fr)
+      minmax(460px, 1.7fr) !important;
+    align-items: start !important;
+    gap: 30px clamp(24px, 2.6vw, 42px) !important;
+    width: min(1500px, 100%) !important;
+    max-width: 1500px !important;
+    padding: 0 0 21px !important;
+  }
+
+  /* Remove the customer-services column on desktop only. */
+  footer.site-footer > .footer-container > .footer-col:nth-child(3) {
+    display: none !important;
+  }
+
+  footer.site-footer .footer-brand-block {
+    max-width: 390px !important;
+  }
+
+  footer.site-footer .footer-logo {
+    gap: 12px !important;
+    margin-bottom: 11px !important;
+  }
+
+  footer.site-footer .footer-logo-mark {
+    flex-basis: 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    border-radius: 13px !important;
+  }
+
+  footer.site-footer .footer-logo-mark svg {
+    width: 25px !important;
+    height: 25px !important;
+  }
+
+  footer.site-footer .footer-logo-text strong {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+  }
+
+  footer.site-footer .footer-brand-block p {
+    max-width: 350px !important;
+    font-size: 12px !important;
+    line-height: 2 !important;
+  }
+
+  footer.site-footer > .footer-container > .footer-col:nth-child(2) {
+    min-width: 0 !important;
+  }
+
+  footer.site-footer .footer-col h4 {
+    margin: 2px 0 13px !important;
+    padding-bottom: 9px !important;
+    font-size: 14px !important;
+  }
+
+  footer.site-footer .footer-col ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 13px !important;
+  }
+
+  footer.site-footer .footer-col li {
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+
+  footer.site-footer .footer-col li a {
+    gap: 7px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Contact is a compact two-by-two card grid. */
+  footer.site-footer .footer-container > .footer-col:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: 8px 11px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child > h4 {
+    grid-column: 1 / -1 !important;
+    margin: 2px 0 3px !important;
+  }
+
+  footer.site-footer .footer-contact-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 49px !important;
+    margin: 0 !important;
+    padding: 7px 9px !important;
+    border: 1px solid rgba(218,184,111,.2) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.045) !important;
+    box-shadow: none !important;
+  }
+
+  footer.site-footer .footer-contact-item > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  footer.site-footer .footer-contact-item div strong {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    white-space: nowrap !important;
+  }
+
+  footer.site-footer .footer-contact-item div small {
+    margin-top: 2px !important;
+    font-size: 9.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  footer.site-footer .footer-contact-item--phone > .footer-whatsapp-contact {
+    flex: 0 0 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    height: 31px !important;
+    min-height: 31px !important;
+    border-radius: 9px !important;
+  }
+
+  footer.site-footer .footer-contact-item--phone > .footer-whatsapp-contact svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  footer.site-footer .footer-contact-item--landline::before,
+  footer.site-footer .footer-contact-item--email::before {
+    flex: 0 0 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    height: 31px !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+  }
+
+  footer.site-footer .footer-contact-item--landline::before {
+    content: "☎" !important;
+  }
+
+  footer.site-footer .footer-contact-item--email::before {
+    content: "✉" !important;
+  }
+
+  footer.site-footer .footer-social-links {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin: 2px 0 0 !important;
+    padding: 8px 0 0 !important;
+    border-top: 1px solid rgba(219,235,224,.15) !important;
+  }
+
+  footer.site-footer .footer-social-caption {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 0 0 5px !important;
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 31px !important;
+    min-height: 31px !important;
+    max-height: 31px !important;
+    padding: 0 10px !important;
+    border: 1px solid rgba(218,184,111,.3) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #f4f7f4 !important;
+    font-size: 10px !important;
+    text-decoration: none !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link--whatsapp-primary::after {
+    content: "واتساپ" !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link--instagram::after {
+    content: "اینستاگرام" !important;
+  }
+
+  /* The two WhatsApp numbers are listed above; avoid a duplicate icon here. */
+  footer.site-footer .footer-social-links > a.footer-social-link--whatsapp-secondary {
+    display: none !important;
+  }
+
+  /* Only real, active social links are shown. */
+  footer.site-footer .footer-social-links > .footer-social-link[role="img"] {
+    display: none !important;
+  }
+
+  footer.site-footer > .footer-bottom {
+    min-height: 34px !important;
+    gap: 12px 20px !important;
+    padding: 10px 0 0 !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Narrow desktop: let the contact cards use the full second row. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  footer.site-footer > .footer-container {
+    grid-template-columns: minmax(220px, 1fr) minmax(190px, .82fr) !important;
+    gap: 22px 30px !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child > h4,
+  footer.site-footer .footer-container > .footer-col:last-child .footer-social-links {
+    grid-column: 1 / -1 !important;
+  }
+
+  footer.site-footer .footer-contact-item {
+    padding-inline: 7px !important;
+  }
+
+  footer.site-footer .footer-contact-item div strong {
+    font-size: 11px !important;
+  }
+}
