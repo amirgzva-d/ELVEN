@@ -6,6 +6,7 @@
   place-items:center;
   background:#fff;
 }
+
 #elven-preloader .elven-preloader__content{
   display:flex;
   flex-direction:column;
@@ -14,87 +15,40 @@
   text-align:center;
   padding:24px;
 }
+
 #elven-preloader .elven-preloader__wheat{
-  width:clamp(150px,18vw,180px);
+  width:clamp(150px,18vw,210px);
   height:auto;
-  max-height:210px;
+  max-height:230px;
   object-fit:contain;
   display:block;
 }
-#elven-preloader .elven-preloader__brand{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-top:12px;
-}
-#elven-preloader .elven-preloader__word{
-  display:flex;
-  direction:ltr;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  color:#0f5b3d;
+
+#elven-preloader .elven-preloader__text{
+  display:block;
+  margin-top:16px;
+  color:#0F5B3D;
   font-family:"Poppins",Arial,sans-serif;
-  font-size:30px;
+  font-size:14px;
   font-weight:500;
-  letter-spacing:3px;
-  line-height:1.15;
+  letter-spacing:2.5px;
+  line-height:1.4;
 }
-#elven-preloader .elven-preloader__word span{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(13px) scale(.94);
-  animation:elvenLetterIn .65s cubic-bezier(.2,.8,.2,1) forwards;
-}
-#elven-preloader .elven-preloader__word span:nth-child(1){animation-delay:.18s}
-#elven-preloader .elven-preloader__word span:nth-child(2){animation-delay:.28s}
-#elven-preloader .elven-preloader__word span:nth-child(3){animation-delay:.38s}
-#elven-preloader .elven-preloader__word span:nth-child(4){animation-delay:.48s}
-#elven-preloader .elven-preloader__word span:nth-child(5){animation-delay:.58s}
-@keyframes elvenLetterIn{
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-#elven-preloader .elven-preloader__tagline{
-  margin-top:7px;
-  color:#7c8982;
-  font-family:"Poppins",Arial,sans-serif;
-  font-size:8px;
-  font-weight:400;
-  letter-spacing:3px;
-  line-height:1.5;
-  opacity:0;
-  animation:elvenTaglineIn .8s ease .82s forwards;
-}
-#elven-preloader .elven-preloader__rule{
-  width:92px;
-  height:1px;
-  margin-top:18px;
-  background:linear-gradient(90deg,transparent,#d9dfda,transparent);
-  transform:scaleX(0);
-  transform-origin:center;
-  animation:elvenRuleIn .7s ease 1.05s forwards;
-}
-@keyframes elvenTaglineIn{
-  from{opacity:0;transform:translateY(7px);letter-spacing:5px}
-  to{opacity:1;transform:translateY(0);letter-spacing:3px}
-}
-@keyframes elvenRuleIn{
-  to{transform:scaleX(1)}
-}
+
 @media(max-width:480px){
   #elven-preloader .elven-preloader__wheat{
     width:160px;
     max-height:195px;
   }
-  #elven-preloader .elven-preloader__word{font-size:28px}
-  #elven-preloader .elven-preloader__tagline{font-size:7px;letter-spacing:2.6px}
 }
-@media(prefers-reduced-motion:reduce){
-  #elven-preloader .elven-preloader__word span,
-  #elven-preloader .elven-preloader__tagline,
-  #elven-preloader .elven-preloader__rule{
-    animation:none;
-    opacity:1;
-    transform:none;
-  }
+
+/* Keep the preloader minimal */
+#elven-preloader .elven-preloader__content > :not(.elven-preloader__wheat):not(.elven-preloader__text){
+  display:none !important;
+}
+
+#elven-preloader .elven-preloader__text{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
 }
