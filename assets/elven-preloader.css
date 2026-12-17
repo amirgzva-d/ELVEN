@@ -36,3 +36,13 @@
     max-height:195px;
   }
 }
+
+/* Keep the preloader minimal: wheat illustration + the single Loading label only. */
+#elven-preloader .elven-preloader__content > :not(.elven-preloader__wheat):not(.elven-preloader__text){
+  display:none !important;
+}
+#elven-preloader .elven-preloader__text{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
