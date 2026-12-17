@@ -1208,3 +1208,204 @@
     font-size: 11px !important;
   }
 }
+
+
+/* =========================================================
+   ELVEN — restrained, formal contact presentation
+   Desktop only. Names sit before their contact details in RTL.
+   ========================================================= */
+@media (min-width: 901px) {
+  footer.site-footer {
+    padding: 25px clamp(28px, 4vw, 62px) 12px !important;
+  }
+
+  footer.site-footer > .footer-container {
+    grid-template-columns:
+      minmax(245px, 1.05fr)
+      minmax(170px, .72fr)
+      minmax(430px, 1.7fr) !important;
+    align-items: start !important;
+    gap: 28px clamp(25px, 3vw, 46px) !important;
+    padding-bottom: 17px !important;
+  }
+
+  footer.site-footer .footer-logo {
+    gap: 10px !important;
+    margin-bottom: 9px !important;
+  }
+
+  footer.site-footer .footer-logo-mark {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 12px !important;
+  }
+
+  footer.site-footer .footer-logo-mark svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  footer.site-footer .footer-logo-text strong {
+    font-size: 19px !important;
+  }
+
+  footer.site-footer .footer-brand-block p {
+    max-width: 330px !important;
+    font-size: 11.5px !important;
+    line-height: 1.9 !important;
+  }
+
+  footer.site-footer .footer-col h4 {
+    margin: 2px 0 12px !important;
+    padding-bottom: 8px !important;
+    font-size: 13.5px !important;
+  }
+
+  footer.site-footer .footer-col ul {
+    gap: 7px 11px !important;
+  }
+
+  footer.site-footer .footer-col li a {
+    font-size: 11px !important;
+  }
+
+  /* Contact entries are plain, aligned text rows — no decorative cards. */
+  footer.site-footer .footer-container > .footer-col:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 24px !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child > h4 {
+    margin-bottom: 2px !important;
+  }
+
+  footer.site-footer .footer-contact-item {
+    min-height: 31px !important;
+    margin: 0 !important;
+    padding: 3px 0 !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(226,238,229,.10) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Phone WhatsApp shortcuts are consolidated into the single social link below. */
+  footer.site-footer .footer-contact-item--phone > .footer-whatsapp-contact {
+    display: none !important;
+  }
+
+  footer.site-footer .footer-contact-item > div {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+    direction: rtl !important;
+  }
+
+  /* In RTL, the person's name/descriptor appears first, then the number/address. */
+  footer.site-footer .footer-contact-item div small {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    color: #b4c7ba !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    white-space: nowrap !important;
+  }
+
+  footer.site-footer .footer-contact-item div strong {
+    order: 2 !important;
+    min-width: 0 !important;
+    color: #f5f7f4 !important;
+    font-size: 11.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.6 !important;
+    white-space: nowrap !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  footer.site-footer .footer-contact-item div strong a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  footer.site-footer .footer-contact-item--landline::before,
+  footer.site-footer .footer-contact-item--email::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Keep active social channels, but use quiet text-and-icon links rather than buttons. */
+  footer.site-footer .footer-social-links {
+    grid-column: 1 / -1 !important;
+    align-items: center !important;
+    gap: 17px !important;
+    margin-top: 1px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(226,238,229,.10) !important;
+  }
+
+  footer.site-footer .footer-social-caption {
+    margin: 0 0 0 2px !important;
+    color: #b4c7ba !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link {
+    gap: 5px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 2px 0 !important;
+    color: #e0d0a8 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-size: 10px !important;
+    transition: color .2s ease !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link:hover {
+    color: #fff !important;
+  }
+
+  footer.site-footer .footer-social-links > a.footer-social-link svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  footer.site-footer .footer-bottom {
+    min-height: 30px !important;
+    padding-top: 8px !important;
+    font-size: 9.5px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  footer.site-footer > .footer-container {
+    grid-template-columns: minmax(220px, 1fr) minmax(170px, .78fr) !important;
+    gap: 20px 30px !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px 24px !important;
+  }
+
+  footer.site-footer .footer-container > .footer-col:last-child > h4,
+  footer.site-footer .footer-container > .footer-col:last-child .footer-social-links {
+    grid-column: 1 / -1 !important;
+  }
+}
