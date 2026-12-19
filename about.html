@@ -2122,7 +2122,7 @@ body.mh-about-page{background:#f3f7f3}
       </div>
       <figure class="mh-about-intro-photo" data-mh-reveal>
         <img
-          src="assets/mohajer-team-about.webp"
+          src="/assets/mohajer-team-about.webp"
           alt="اعضای گروه بین‌المللی بازرگانی مهاجر در مقابل ساختمان مجموعه"
           width="600"
           height="344"
@@ -2907,6 +2907,78 @@ document.addEventListener("DOMContentLoaded",()=>{
     line-height: 1.6;
   }
   .mh-about-page .mh-about-intro-copy { order: 3; }
+}
+</style>
+
+
+<style id="mh-about-desktop-photo-left-text-right-v2">
+/* Desktop only: team photo on the left, title and full story grouped on the right. */
+@media (min-width: 1051px) {
+  .mh-about-page .mh-story-hero.mh-about-intro {
+    padding-top: clamp(138px, 10.5vw, 164px);
+    padding-bottom: clamp(52px, 5vw, 68px);
+  }
+  .mh-about-page .mh-about-intro-grid {
+    direction: rtl;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "heading photo"
+      "copy photo";
+    align-items: center;
+    column-gap: clamp(34px, 4vw, 62px);
+    row-gap: 17px;
+  }
+  .mh-about-page .mh-about-intro-heading {
+    grid-area: heading;
+    align-self: end;
+    min-width: 0;
+    text-align: right;
+  }
+  .mh-about-page .mh-about-intro-heading h1 {
+    max-width: 100%;
+    font-size: clamp(36px, 3.8vw, 51px);
+    line-height: 1.52;
+    text-align: right;
+  }
+  .mh-about-page .mh-about-intro-copy {
+    grid-area: copy;
+    align-self: start;
+    min-width: 0;
+    padding: 0 0 0 clamp(20px, 2.4vw, 36px);
+    border-right: 0;
+    border-left: 1px solid rgba(227,189,118,.34);
+    text-align: right;
+  }
+  .mh-about-page .mh-about-intro-copy .mh-story-lead {
+    max-width: none;
+    margin-bottom: 15px;
+    font-size: clamp(14px, 1.12vw, 16px);
+    line-height: 2.15;
+    text-align: right;
+  }
+  .mh-about-page .mh-about-intro-copy .mh-story-intro-extra {
+    max-width: none;
+    font-size: clamp(12px, .98vw, 13.5px);
+    line-height: 2.15;
+    text-align: right;
+  }
+  .mh-about-page .mh-about-intro-photo {
+    grid-area: photo;
+    align-self: center;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+  .mh-about-page .mh-about-intro-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 344;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 </style>
 
