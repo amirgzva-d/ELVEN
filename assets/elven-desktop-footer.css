@@ -1409,3 +1409,21 @@
     grid-column: 1 / -1 !important;
   }
 }
+
+
+/* 2026-12-19: desktop footer background must match the approved mobile footer. */
+@media (min-width: 769px) {
+  html body footer.site-footer,
+  html body footer.site-foot.contact-page-expanded-footer {
+    background: linear-gradient(155deg, #003e2d 0%, #002e22 62%, #003e2c 100%) !important;
+    background-color: #002e22 !important;
+  }
+  html body footer.site-footer::before,
+  html body footer.site-footer::after,
+  html body footer.site-foot.contact-page-expanded-footer::before,
+  html body footer.site-foot.contact-page-expanded-footer::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+}
