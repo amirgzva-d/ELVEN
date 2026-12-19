@@ -2120,6 +2120,16 @@ body.mh-about-page{background:#f3f7f3}
         <p class="mh-story-lead">با بیش از هفت دهه سابقه در تجارت و صادرات، گروه بین‌المللی بازرگانی مهاجر از مجموعه‌های باسابقه خراسان رضوی است که با تکیه بر اعتماد شرکای تجاری، مسیر همکاری با بازارهای جهانی را گسترش داده است.</p>
         <p class="mh-story-intro-extra">در بخش مواد غذایی، تمرکز ما بر تأمین محصولات ایرانی، کنترل کیفیت و هماهنگی صادرات برای مشتریان و شرکای تجاری بین‌المللی است؛ مسیری که بر تجربه نسل‌های مختلف این خانواده تجاری استوار شده است.</p>
       </div>
+      <figure class="mh-about-intro-photo" data-mh-reveal>
+        <img
+          src="assets/mohajer-team-about.webp"
+          alt="اعضای گروه بین‌المللی بازرگانی مهاجر در مقابل ساختمان مجموعه"
+          width="600"
+          height="344"
+          fetchpriority="high"
+          decoding="async">
+        <figcaption>تیم و همراهان گروه بین‌المللی بازرگانی مهاجر</figcaption>
+      </figure>
     </div>
   </div>
 </div>
@@ -2786,5 +2796,119 @@ document.addEventListener("DOMContentLoaded",()=>{
   footer .desktop-footer-strip { display: none !important; }
 }
 </style>
+
+<style id="mh-about-team-photo-hero-v1">
+/* Three-part editorial hero: heading, story and the real company team photo. */
+@media (min-width: 781px) {
+  .mh-about-page .mh-story-hero.mh-about-intro {
+    padding-top: clamp(142px, 11vw, 168px);
+    padding-bottom: clamp(48px, 5vw, 66px);
+  }
+  .mh-about-page .mh-about-intro-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .95fr) minmax(280px, 1.05fr);
+    gap: clamp(18px, 2.8vw, 42px);
+  }
+  .mh-about-page .mh-about-intro-photo {
+    position: relative;
+    align-self: center;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(227,189,118,.55);
+    border-radius: 21px;
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035));
+    box-shadow: 0 22px 54px rgba(0,18,13,.3), 0 0 0 1px rgba(255,255,255,.035) inset;
+  }
+  .mh-about-page .mh-about-intro-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 344;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+  }
+  .mh-about-page .mh-about-intro-photo figcaption {
+    position: absolute;
+    right: 17px;
+    bottom: 17px;
+    max-width: calc(100% - 34px);
+    padding: 8px 12px;
+    border: 1px solid rgba(227,189,118,.32);
+    border-radius: 999px;
+    background: rgba(2,35,26,.82);
+    color: #f8f4e9;
+    font-family: var(--fa);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.7;
+    backdrop-filter: blur(8px);
+  }
+}
+@media (min-width: 781px) and (max-width: 1050px) {
+  .mh-about-page .mh-about-intro-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .mh-about-page .mh-about-intro-photo {
+    grid-column: 1 / -1;
+    width: min(100%, 620px);
+    justify-self: center;
+  }
+  .mh-about-page .mh-about-intro-photo img {
+    max-height: 330px;
+    object-fit: cover;
+  }
+}
+@media (max-width: 780px) {
+  .mh-about-page .mh-about-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mh-about-page .mh-about-intro-heading { order: 1; }
+  .mh-about-page .mh-about-intro-photo {
+    order: 2;
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(227,189,118,.48);
+    border-radius: 17px;
+    background: rgba(255,255,255,.07);
+    box-shadow: 0 14px 32px rgba(0,18,13,.24);
+  }
+  .mh-about-page .mh-about-intro-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 344;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 11px;
+  }
+  .mh-about-page .mh-about-intro-photo figcaption {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    max-width: calc(100% - 26px);
+    padding: 6px 10px;
+    border: 1px solid rgba(227,189,118,.32);
+    border-radius: 999px;
+    background: rgba(2,35,26,.84);
+    color: #f8f4e9;
+    font-family: var(--fa);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .mh-about-page .mh-about-intro-copy { order: 3; }
+}
+</style>
+
 </body>
 </html>
