@@ -1,0 +1,108 @@
+/* Sugar brand carousel — single row, continuous motion and pointer/touch drag. */
+#sugar-brands .partner-grid.sugar-brands-marquee {
+  display: block !important;
+  position: relative;
+  width: 100%;
+  max-width: 1250px !important;
+  margin: 0 auto;
+  padding: 5px 2px 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  direction: ltr;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  outline: none;
+}
+#sugar-brands .partner-grid.sugar-brands-marquee:focus-visible {
+  outline: 2px solid #c9a35a;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+#sugar-brands .partner-grid.sugar-brands-marquee.is-dragging {
+  cursor: grabbing;
+}
+#sugar-brands .sugar-brands-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: none;
+  gap: 0;
+  will-change: transform;
+  transform: translate3d(0,0,0);
+}
+#sugar-brands .sugar-brands-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  width: max-content;
+  gap: 14px;
+  padding-inline-end: 14px;
+  direction: ltr;
+}
+#sugar-brands .sugar-brands-group .partner-logo--brand {
+  flex: 0 0 clamp(184px, 17.5vw, 220px) !important;
+  width: clamp(184px, 17.5vw, 220px) !important;
+  min-width: clamp(184px, 17.5vw, 220px) !important;
+  max-width: none !important;
+  height: 128px !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  -webkit-user-drag: none;
+}
+#sugar-brands .sugar-brands-group .partner-logo--brand img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+#sugar-brands .sugar-brands-hint {
+  margin: 13px auto 0;
+  color: #8b785d;
+  font: 500 11px/1.9 var(--fa, Vazirmatn, Tahoma, sans-serif);
+  text-align: center;
+}
+@media (max-width: 850px) {
+  #sugar-brands .sugar-brands-group {
+    gap: 12px;
+    padding-inline-end: 12px;
+  }
+  #sugar-brands .sugar-brands-group .partner-logo--brand {
+    flex-basis: clamp(156px, 35vw, 184px) !important;
+    width: clamp(156px, 35vw, 184px) !important;
+    min-width: clamp(156px, 35vw, 184px) !important;
+    height: 116px !important;
+    padding: 10px !important;
+  }
+  #sugar-brands .sugar-brands-group .partner-logo--brand img {
+    max-height: 88px !important;
+  }
+}
+@media (max-width: 560px) {
+  #sugar-brands .partner-grid.sugar-brands-marquee {
+    padding: 4px 1px 9px;
+  }
+  #sugar-brands .sugar-brands-group {
+    gap: 10px;
+    padding-inline-end: 10px;
+  }
+  #sugar-brands .sugar-brands-group .partner-logo--brand {
+    flex-basis: 152px !important;
+    width: 152px !important;
+    min-width: 152px !important;
+    height: 106px !important;
+    padding: 9px !important;
+  }
+  #sugar-brands .sugar-brands-group .partner-logo--brand img {
+    max-height: 82px !important;
+  }
+  #sugar-brands .sugar-brands-hint {
+    margin-top: 9px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sugar-brands .sugar-brands-track {
+    will-change: auto;
+  }
+}
