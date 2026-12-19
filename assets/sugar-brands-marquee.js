@@ -3,6 +3,8 @@
   'use strict';
 
   function initSugarBrandMarquees() {
+    /* Keep the original multi-row brand cards on phones and small tablets. */
+    if (window.matchMedia && window.matchMedia('(max-width: 850px)').matches) return;
     var viewports = document.querySelectorAll('#sugar-brands .partner-grid');
     viewports.forEach(setupMarquee);
   }
@@ -42,11 +44,6 @@
 
     track.append(group, clone);
     viewport.replaceChildren(track);
-
-    var hint = document.createElement('p');
-    hint.className = 'sugar-brands-hint';
-    hint.textContent = 'برای دیدن همه برندها، ردیف را با ماوس یا انگشت به چپ و راست بکشید.';
-    viewport.insertAdjacentElement('afterend', hint);
 
     var groupWidth = 0;
     var offset = 0;
