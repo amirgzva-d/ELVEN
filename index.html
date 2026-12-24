@@ -4735,5 +4735,92 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 }
 </style>
+
+<style id="elven-desktop-footer-mobile-palette">
+/* Desktop footer palette only — preserve all existing geometry, spacing and structure. */
+@media (min-width: 901px) {
+  /* Social buttons: white surfaces with the same deep-green icon color as the mobile footer. */
+  footer.site-footer .desktop-footer-social-link {
+    border-color: rgba(255,255,255,.88) !important;
+    background: #fff !important;
+    color: #087c52 !important;
+  }
+  footer.site-footer .desktop-footer-social-link svg {
+    fill: none !important;
+    stroke: currentColor !important;
+  }
+  footer.site-footer .desktop-footer-social-link .desktop-footer-dot {
+    fill: currentColor !important;
+    stroke: none !important;
+  }
+  footer.site-footer .desktop-footer-social-link:hover {
+    background: #f3fbf6 !important;
+    border-color: #fff !important;
+    color: #00634b !important;
+  }
+
+  /* Email and telephone symbols use clean white, not gold. */
+  footer.site-footer .desktop-footer-email {
+    border-left-color: rgba(221,242,228,.22) !important;
+    color: #f3fbf6 !important;
+  }
+  footer.site-footer .desktop-footer-email svg {
+    stroke: #f3fbf6 !important;
+  }
+  footer.site-footer .desktop-footer-email:hover {
+    color: #fff !important;
+  }
+  footer.site-footer .desktop-footer-contacts {
+    border-left-color: rgba(221,242,228,.22) !important;
+  }
+  footer.site-footer .desktop-footer-person + .desktop-footer-person {
+    border-right-color: rgba(221,242,228,.2) !important;
+  }
+  footer.site-footer .desktop-footer-person > span svg {
+    fill: #f3fbf6 !important;
+    stroke: #f3fbf6 !important;
+  }
+  footer.site-footer .desktop-footer-person:hover strong,
+  footer.site-footer .desktop-footer-person:hover > span {
+    color: #fff !important;
+  }
+
+  /* Navigation dividers and icons follow the soft-white mobile-footer palette. */
+  footer.site-footer .desktop-footer-nav a {
+    border-left-color: rgba(221,242,228,.2) !important;
+  }
+  footer.site-footer .desktop-footer-nav a svg {
+    stroke: #f3fbf6 !important;
+  }
+  footer.site-footer .desktop-footer-nav a:hover {
+    color: #fff !important;
+  }
+
+  /* Company identity separator and English name: muted green-white, no gold accent. */
+  footer.site-footer .desktop-footer-brand {
+    border-left-color: rgba(221,242,228,.24) !important;
+  }
+  footer.site-footer .desktop-footer-brand strong span {
+    color: #bdd9c8 !important;
+  }
+  footer.site-footer .desktop-footer-brand p {
+    color: #dfefe7 !important;
+  }
+  footer.site-footer .desktop-footer-brand:hover strong {
+    color: #fff !important;
+  }
+
+  /* Back-to-top button: green surface and white arrow, with no gold outline. */
+  #backTop.back-top {
+    border-color: rgba(255,255,255,.5) !important;
+    background: #087c52 !important;
+    color: #fff !important;
+  }
+  #backTop.back-top:hover {
+    background: #006c4e !important;
+  }
+}
+</style>
+
 </body>
 </html>
