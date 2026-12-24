@@ -444,7 +444,7 @@ else init();
       var baselineHeroHeight = Math.max(545, Math.min(690, baselineViewportHeight - 188));
       var baselineImageWidth = layout.naturalWidth * baselineHeroHeight / layout.naturalHeight;
       var position = getLastLayer(window.getComputedStyle(hero).backgroundPosition || "0% 50%");
-      var xToken = position.split(/\\s+/)[0] || "50%";
+      var xToken = position.split(/\s+/)[0] || "50%";
       var xPercent = positionPercent(xToken);
 
       mapWidth = layout.containerWidth * baselineZoom;
