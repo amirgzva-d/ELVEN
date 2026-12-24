@@ -218,7 +218,7 @@ else init();
 
   if (!/(?:^|\/)(?:[^/]+-product|product)\.html$/i.test(window.location.pathname)) return;
 
-  var BASE_KEY = "elven-product-hero-base-dpr-v1";
+  var BASE_KEY = "elven-product-hero-base-dpr-v2";
   var PROFILE_PREFIX = "elven-product-hero-fade-profile-v1:";
   var STYLE_ID = "elven-product-hero-zoom-fade-style-v1";
   var BASE_DPRS = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4];
@@ -262,6 +262,14 @@ else init();
   }
 
   var baseDpr = getBaseDpr();
+
+  function uses100PercentBaseline(hero) {
+    var path = window.location.pathname;
+    return /(?:^|\\/)(?:glucose-starch|milk-powder)-product\\.html$/i.test(path) &&
+      hero && hero.classList &&
+      (hero.classList.contains("ingredient-hero") ||
+       hero.classList.contains("elven-category-hero"));
+  }
 
   function splitTopLevel(value) {
     var result = [];
@@ -408,11 +416,13 @@ else init();
     return {
       width: imageWidth,
       left: imageLeft,
-      containerWidth: boxWidth
+      containerWidth: boxWidth,
+      naturalWidth: image.naturalWidth,
+      naturalHeight: image.naturalHeight
     };
   }
 
-  async function buildProfile(hero) {
+  async function buildProfile(hero, zoom) {
     var pseudo = window.getComputedStyle(hero, "::after");
     var stops = parseHorizontalGradient(pseudo.backgroundImage);
     if (!stops) return null;
@@ -420,11 +430,33 @@ else init();
     var layout = await getBackgroundImageLayout(hero);
     if (!layout || !layout.width) return null;
 
+    var mapWidth = layout.containerWidth;
+    var mapImageWidth = layout.width;
+    var mapImageLeft = layout.left;
+
+    /* These two hero images must retain the 100%-zoom fade geometry even when
+       the page is first opened at 90%. Their desktop photo is sized by height,
+       so reconstruct the 100%-zoom hero box before mapping the gradient. */
+    if (uses100PercentBaseline(hero) && zoom >= 0.90 && zoom < 0.999 &&
+        layout.naturalWidth && layout.naturalHeight) {
+      var baselineZoom = zoom;
+      var baselineViewportHeight = window.innerHeight * baselineZoom;
+      var baselineHeroHeight = Math.max(545, Math.min(690, baselineViewportHeight - 188));
+      var baselineImageWidth = layout.naturalWidth * baselineHeroHeight / layout.naturalHeight;
+      var position = getLastLayer(window.getComputedStyle(hero).backgroundPosition || "0% 50%");
+      var xToken = position.split(/\\s+/)[0] || "50%";
+      var xPercent = positionPercent(xToken);
+
+      mapWidth = layout.containerWidth * baselineZoom;
+      mapImageWidth = baselineImageWidth;
+      mapImageLeft = (mapWidth - mapImageWidth) * xPercent / 100;
+    }
+
     var localStops = stops.map(function (stop) {
-      var absoluteX = layout.containerWidth * stop.position / 100;
+      var absoluteX = mapWidth * stop.position / 100;
       return {
         color: stop.color,
-        position: ((absoluteX - layout.left) / layout.width) * 100
+        position: ((absoluteX - mapImageLeft) / mapImageWidth) * 100
       };
     });
 
@@ -433,6 +465,13 @@ else init();
 
   function profileKey(hero, index) {
     var identity = hero.id || hero.className || String(index);
+    if (uses100PercentBaseline(hero)) {
+      var image = getImageUrl(window.getComputedStyle(hero).backgroundImage);
+      var gradient = window.getComputedStyle(hero, "::after").backgroundImage || "";
+      return "elven-product-hero-fade-profile-v2:" +
+        window.location.pathname + "|" + identity + "|" +
+        encodeURIComponent(image + "|" + gradient);
+    }
     return PROFILE_PREFIX + window.location.pathname + "|" + identity;
   }
 
@@ -491,7 +530,7 @@ else init();
       clearZoomFix(heroes);
       if (isDesktop && zoom >= 0.999 && zoom <= 1.02) {
         for (var i = 0; i < heroes.length; i++) {
-          var fresh = await buildProfile(heroes[i]);
+          var fresh = await buildProfile(heroes[i], zoom);
           if (thisRun !== runNumber) return;
           if (fresh) writeProfile(heroes[i], i, fresh);
         }
@@ -505,7 +544,7 @@ else init();
       var hero = heroes[j];
       var profile = readProfile(hero, j);
       if (!profile) {
-        profile = await buildProfile(hero);
+        profile = await buildProfile(hero, zoom);
         if (thisRun !== runNumber) return;
         if (profile) writeProfile(hero, j, profile);
       }
