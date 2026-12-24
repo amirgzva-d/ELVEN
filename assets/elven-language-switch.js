@@ -429,8 +429,8 @@
     route = getRoute();
     bindPicker();
     normalizeInternalLinks();
-    // Always start every fresh page load in Persian. Language selection is session-only.
-    applyLocale("fa", true);
+    // Restore the visitor's saved language on every page load and keep it across navigation.
+    applyLocale(readLocale(), true);
     if (!window.__elvenLanguageStorageSync) {
       window.__elvenLanguageStorageSync = true;
       window.addEventListener("storage", function (event) {
