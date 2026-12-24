@@ -3929,6 +3929,126 @@
   }
 }
 
+
+    /* ===== DETAILS: ONE LEFT CONTENT SLOT + SQUARE MEDIA ON THE RIGHT ===== */
+    .common-details-grid{
+      display:grid !important;
+      grid-template-columns:minmax(0,1.65fr) minmax(280px,.95fr) !important;
+      gap:1.35rem !important;
+      align-items:start !important;
+      direction:ltr !important;
+    }
+    .details-carousel{
+      direction:rtl;
+      min-width:0;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:.75rem;
+      align-self:stretch;
+    }
+    .details-slide-viewport{
+      width:100%;
+      min-width:0;
+      position:relative;
+      touch-action:pan-y;
+    }
+    .details-slide{display:none !important;min-width:0}
+    .details-slide.is-active{
+      display:block !important;
+      animation:detailsSlotIn .28s ease both;
+    }
+    @keyframes detailsSlotIn{
+      from{opacity:.45;transform:translateX(10px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    .details-carousel-controls{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:.55rem;
+      min-height:40px;
+      direction:ltr;
+    }
+    .details-carousel-arrow{
+      width:36px;height:36px;flex:0 0 36px;
+      display:grid;place-items:center;
+      border:1px solid #dcebe2;
+      border-radius:50%;
+      background:#fff;color:#176d4a;
+      box-shadow:0 4px 14px -10px rgba(13,59,36,.4);
+      cursor:pointer;
+      transition:background .2s ease,color .2s ease,transform .2s ease;
+    }
+    .details-carousel-arrow:hover{
+      background:#0d3b24;color:#fff;transform:translateY(-1px);
+    }
+    .details-carousel-choice{
+      width:30px;height:30px;
+      display:grid;place-items:center;
+      border:1px solid #dcebe2;
+      border-radius:50%;
+      background:#fff;color:#6b8277;
+      font:800 .78rem 'Vazirmatn',sans-serif;
+      cursor:pointer;
+      transition:background .2s ease,color .2s ease,border-color .2s ease;
+    }
+    .details-carousel-choice.is-active{
+      background:#176d4a;color:#fff;border-color:#176d4a;
+      box-shadow:0 4px 12px -7px rgba(13,59,36,.55);
+    }
+    .details-carousel-arrow:focus-visible,
+    .details-carousel-choice:focus-visible{
+      outline:3px solid rgba(26,106,69,.25);outline-offset:3px;
+    }
+    .common-details-grid .details-image{
+      width:100% !important;
+      max-width:none !important;
+      min-width:0;
+      aspect-ratio:1 / 1 !important;
+      height:auto !important;
+      min-height:0 !important;
+      padding:0 !important;
+      justify-self:stretch;
+      align-self:start;
+      overflow:hidden;
+      position:relative;
+      border-radius:20px;
+      background:#101814;
+      direction:ltr;
+    }
+    .common-details-grid .details-image img,
+    .common-details-grid .details-image #detailsVideo{
+      position:absolute;
+      inset:0;
+      display:block;
+      width:100% !important;
+      height:100% !important;
+      min-height:0 !important;
+      max-height:none !important;
+    }
+    .common-details-grid .details-image img{object-fit:cover}
+    .common-details-grid .details-image #detailsVideo{
+      object-fit:contain !important;
+      background:#101814;
+    }
+    @media(max-width:900px){
+      .common-details-grid{
+        grid-template-columns:minmax(0,1fr) !important;
+        direction:rtl !important;
+      }
+      .common-details-grid .details-image{
+        width:min(100%,430px) !important;
+        max-width:430px !important;
+        justify-self:center;
+        margin-inline:auto;
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .details-slide.is-active{animation:none}
+      .details-carousel-arrow,.details-carousel-choice{transition:none}
+    }
+
 </style>
 <link rel="stylesheet" href="assets/elven-ui-polish.css?v=20261102-footer-restored-links-v8">
 <link rel="stylesheet" href="assets/yeast-mobile-hero.css?v=20261101-brand-gallery-3">
@@ -5003,8 +5123,9 @@
       <!-- ===== PANEL 1: جزئیات ===== -->
       <div class="tab-panel active" data-panel="details">
         <div class="details-grid common-details-grid">
-
-          <div class="analysis-card">
+          <div class="details-carousel" id="detailsCarousel">
+            <div class="details-slide-viewport" id="detailsSlideViewport">
+<div class="analysis-card details-slide is-active" data-details-slide="analysis" aria-hidden="false">
             <div class="common-section-head">
               <span class="common-section-icon"><i class="fa-solid fa-flask-vial"></i></span>
               <div>
@@ -5064,8 +5185,7 @@
               </li>
             </ul>
           </div>
-
-          <div class="storage-card">
+<div class="storage-card details-slide" data-details-slide="storage" aria-hidden="true" inert>
             <div class="common-section-head">
               <span class="common-section-icon"><i class="fa-solid fa-box-archive"></i></span>
               <div>
@@ -5081,8 +5201,19 @@
               <li><i class="fa-solid fa-snowflake"></i><span>پس از باز کردن بسته‌بندی، مابقی خمیرمایه را در ظرف دربسته و در یخچال (۴ درجه سانتی‌گراد) نگهداری کرده و ظرف مدت ۳ الی ۵ روز مصرف نمایید.</span></li>
             </ul>
           </div>
-
-          <div class="details-image">
+            </div>
+            <div class="details-carousel-controls" aria-label="تعویض بخش جزئیات">
+              <button class="details-carousel-arrow" id="detailsSlidePrev" type="button" aria-label="بخش قبلی" title="بخش قبلی">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button class="details-carousel-choice is-active" type="button" data-details-target="analysis" aria-pressed="true">۱</button>
+              <button class="details-carousel-choice" type="button" data-details-target="storage" aria-pressed="false">۲</button>
+              <button class="details-carousel-arrow" id="detailsSlideNext" type="button" aria-label="بخش بعدی" title="بخش بعدی">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+<div class="details-image">
             <img id="detailsImage" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Product" loading="lazy" decoding="async">
             <video id="detailsVideo" muted loop playsinline preload="metadata" aria-label="Brand video"></video>
           </div>
@@ -6230,6 +6361,56 @@
     const brandDetailVideos = {
       dezmaye: 'https://res.cloudinary.com/dqhbyqftq/video/upload/v1791636103/vedio-01_vcqbl1.mp4'
     };
+    /* Shared two-panel carousel for the existing brand details area. */
+    const detailsSlideElements = Array.from(document.querySelectorAll('[data-details-slide]'));
+    const detailsSlideChoices = Array.from(document.querySelectorAll('[data-details-target]'));
+    const detailsSlidePrev = document.getElementById('detailsSlidePrev');
+    const detailsSlideNext = document.getElementById('detailsSlideNext');
+    const detailsSlideViewport = document.getElementById('detailsSlideViewport');
+    let activeDetailsSlide = 'analysis';
+
+    function setDetailsSlide(key) {
+      activeDetailsSlide = key === 'storage' ? 'storage' : 'analysis';
+      detailsSlideElements.forEach(slide => {
+        const active = slide.dataset.detailsSlide === activeDetailsSlide;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !active;
+      });
+      detailsSlideChoices.forEach(choice => {
+        const active = choice.dataset.detailsTarget === activeDetailsSlide;
+        choice.classList.toggle('is-active', active);
+        choice.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function stepDetailsSlide(direction) {
+      setDetailsSlide(direction > 0
+        ? (activeDetailsSlide === 'analysis' ? 'storage' : 'analysis')
+        : (activeDetailsSlide === 'storage' ? 'analysis' : 'storage'));
+    }
+
+    detailsSlidePrev?.addEventListener('click', () => stepDetailsSlide(-1));
+    detailsSlideNext?.addEventListener('click', () => stepDetailsSlide(1));
+    detailsSlideChoices.forEach(choice => {
+      choice.addEventListener('click', () => setDetailsSlide(choice.dataset.detailsTarget));
+    });
+
+    let detailsTouchStart = null;
+    detailsSlideViewport?.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      detailsTouchStart = { x:event.clientX, y:event.clientY, pointerId:event.pointerId };
+    }, { passive:true });
+    detailsSlideViewport?.addEventListener('pointerup', event => {
+      if (!detailsTouchStart || detailsTouchStart.pointerId !== event.pointerId) return;
+      const dx = event.clientX - detailsTouchStart.x;
+      const dy = event.clientY - detailsTouchStart.y;
+      detailsTouchStart = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) stepDetailsSlide(dx < 0 ? 1 : -1);
+    }, { passive:true });
+    detailsSlideViewport?.addEventListener('pointercancel', () => { detailsTouchStart = null; }, { passive:true });
+    setDetailsSlide('analysis');
+
 
     let topBrandCards = document.querySelectorAll('#topBrandSlider .brand-card');
 
@@ -6320,6 +6501,7 @@
       const brand = catalog[brandKey];
       const displayBrand = getLocalizedBrand(brandKey);
       if (!brand || !displayBrand) return;
+      if (currentBrandKey !== brandKey) setDetailsSlide('analysis');
       currentBrandKey = brandKey;
       if (brand.heroBg) heroSection.style.backgroundImage = `url('${brand.heroBg}')`;
       // Keep the mobile artwork and its selector synchronized with the existing brand state.
