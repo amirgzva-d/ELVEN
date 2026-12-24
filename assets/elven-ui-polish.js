@@ -207,22 +207,21 @@ else init();
 })();
 
 
-/* DESKTOP PRODUCT HERO FADE ZOOM ALIGNMENT — 90% TO 99%
-   Only activates below 100% desktop zoom on product pages. At 100% and on
-   mobile, the existing hero image, fade, layout and all other styles remain
-   unchanged. The fade is re-anchored to the actual rendered background image. */
+/* DESKTOP PRODUCT HERO FADE — LIVE IMAGE-ANCHORED ALIGNMENT
+   Rebuild the fade profile on every desktop zoom refresh. No localStorage profile
+   is reused, so an older, misaligned 90% profile cannot survive this update. */
 (function () {
   "use strict";
-  if (window.__elvenProductHeroZoomFixV1) return;
-  window.__elvenProductHeroZoomFixV1 = true;
 
-  if (!/(?:^|\/)(?:[^/]+-product|product)\.html$/i.test(window.location.pathname)) return;
+  var path = window.location.pathname;
+  if (!/(?:^|\/)(?:glucose-starch|milk-powder)-product\.html$/i.test(path)) return;
+  if (window.__elvenProductHeroZoomFixV2) return;
+  window.__elvenProductHeroZoomFixV2 = true;
 
-  var BASE_KEY = "elven-product-hero-base-dpr-v2";
-  var PROFILE_PREFIX = "elven-product-hero-fade-profile-v1:";
-  var STYLE_ID = "elven-product-hero-zoom-fade-style-v1";
-  var BASE_DPRS = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4];
-  var INFERRED_ZOOMS = [0.90, 0.95, 0.99];
+  var BASE_KEY = "elven-product-hero-base-dpr-v3";
+  var STYLE_ID = "elven-product-hero-zoom-fade-style-v2";
+  var BASE_DPRS = [0.75, 0.8, 0.9, 1, 1.1, 1.125, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.65, 1.75, 1.8, 2, 2.25, 2.5, 3, 3.5, 4];
+  var ZOOM_STEPS = [0.90, 0.95, 0.99];
   var runNumber = 0;
   var timer = 0;
 
@@ -235,20 +234,16 @@ else init();
   }
 
   function inferBaseDpr(dpr) {
-    var candidates = [];
+    var best = null;
     BASE_DPRS.forEach(function (base) {
-      INFERRED_ZOOMS.forEach(function (zoom) {
-        if (Math.abs(dpr - base * zoom) <= 0.012) {
-          candidates.push({ base: base, zoom: zoom });
+      ZOOM_STEPS.forEach(function (zoom) {
+        var difference = Math.abs(dpr - base * zoom);
+        if (difference <= 0.018 && (!best || difference < best.difference)) {
+          best = { base: base, zoom: zoom, difference: difference };
         }
       });
     });
-    if (!candidates.length) return null;
-    candidates.sort(function (a, b) {
-      if (a.zoom !== b.zoom) return a.zoom - b.zoom;
-      return Math.abs(dpr - a.base * a.zoom) - Math.abs(dpr - b.base * b.zoom);
-    });
-    return candidates[0].base;
+    return best ? best.base : null;
   }
 
   function getBaseDpr() {
@@ -263,12 +258,8 @@ else init();
 
   var baseDpr = getBaseDpr();
 
-  function uses100PercentBaseline(hero) {
-    var path = window.location.pathname;
-    return /(?:^|\/)(?:glucose-starch|milk-powder)-product\.html$/i.test(path) &&
-      hero && hero.classList &&
-      (hero.classList.contains("ingredient-hero") ||
-       hero.classList.contains("elven-category-hero"));
+  function currentZoom() {
+    return (window.devicePixelRatio || baseDpr) / baseDpr;
   }
 
   function splitTopLevel(value) {
@@ -294,7 +285,22 @@ else init();
     return result.filter(Boolean);
   }
 
-  function parseHorizontalGradient(value) {
+  function lastLayer(value) {
+    var layers = splitTopLevel(String(value || ""));
+    return layers.length ? layers[layers.length - 1] : "";
+  }
+
+  function imageUrl(value) {
+    var matches = [];
+    var regex = /url\((?:"([^"]+)"|'([^']+)'|([^)]*))\)/g;
+    var match;
+    while ((match = regex.exec(String(value || ""))) !== null) {
+      matches.push((match[1] || match[2] || match[3] || "").trim());
+    }
+    return matches.length ? matches[matches.length - 1] : "";
+  }
+
+  function parseGradient(value) {
     var text = String(value || "");
     var start = text.toLowerCase().indexOf("linear-gradient(");
     if (start < 0) return null;
@@ -314,53 +320,13 @@ else init();
     if (comma < 0) return null;
     var direction = inside.slice(0, comma).trim().toLowerCase();
     if (direction !== "90deg" && direction !== "to right") return null;
-    var stopText = inside.slice(comma + 1);
-    var regex = /(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}|[a-zA-Z]+)\s+(-?\d+(?:\.\d+)?%)/g;
+    var regex = /(rgba?\([^)]*\)|#[0-9a-f]{3,8}|[a-z]+)\s+(-?\d+(?:\.\d+)?%)/gi;
     var stops = [];
     var match;
-    while ((match = regex.exec(stopText)) !== null) {
+    while ((match = regex.exec(inside.slice(comma + 1))) !== null) {
       stops.push({ color: match[1], position: parseFloat(match[2]) });
     }
     return stops.length >= 2 ? stops : null;
-  }
-
-  function getLastLayer(value) {
-    var layers = splitTopLevel(String(value || ""));
-    return layers.length ? layers[layers.length - 1] : "";
-  }
-
-  function getImageUrl(backgroundImage) {
-    var regex = /url\((?:"([^"]+)"|'([^']+)'|([^)]*))\)/g;
-    var urls = [];
-    var match;
-    while ((match = regex.exec(String(backgroundImage || ""))) !== null) {
-      urls.push((match[1] || match[2] || match[3] || "").trim());
-    }
-    return urls.length ? urls[urls.length - 1] : "";
-  }
-
-  function loadImage(url) {
-    return new Promise(function (resolve) {
-      var image = new Image();
-      var finished = false;
-      var done = function (value) {
-        if (finished) return;
-        finished = true;
-        resolve(value);
-      };
-      image.onload = function () { done(image.naturalWidth && image.naturalHeight ? image : null); };
-      image.onerror = function () { done(null); };
-      image.src = url;
-      if (image.complete && image.naturalWidth && image.naturalHeight) done(image);
-    });
-  }
-
-  function parseLength(value, reference) {
-    if (!value || value === "auto") return null;
-    if (/%$/.test(value)) return reference * parseFloat(value) / 100;
-    if (/px$/.test(value)) return parseFloat(value);
-    var number = parseFloat(value);
-    return isFinite(number) ? number : null;
   }
 
   function positionPercent(value) {
@@ -372,9 +338,35 @@ else init();
     return 50;
   }
 
-  async function getBackgroundImageLayout(hero) {
+  function parseLength(value, reference) {
+    if (!value || value === "auto") return null;
+    if (/%$/.test(value)) return reference * parseFloat(value) / 100;
+    if (/px$/.test(value)) return parseFloat(value);
+    var number = parseFloat(value);
+    return isFinite(number) ? number : null;
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve) {
+      var image = new Image();
+      var complete = false;
+      function done(value) {
+        if (complete) return;
+        complete = true;
+        resolve(value);
+      }
+      image.onload = function () {
+        done(image.naturalWidth && image.naturalHeight ? image : null);
+      };
+      image.onerror = function () { done(null); };
+      image.src = url;
+      if (image.complete && image.naturalWidth && image.naturalHeight) done(image);
+    });
+  }
+
+  async function getImageLayout(hero) {
     var style = window.getComputedStyle(hero);
-    var url = getImageUrl(style.backgroundImage);
+    var url = imageUrl(style.backgroundImage);
     if (!url) return null;
 
     var image;
@@ -383,116 +375,69 @@ else init();
     if (!image) return null;
 
     var rect = hero.getBoundingClientRect();
-    var boxWidth = rect.width;
-    var boxHeight = rect.height;
-    if (!boxWidth || !boxHeight) return null;
+    if (!rect.width || !rect.height) return null;
 
-    var size = getLastLayer(style.backgroundSize || "auto");
+    var size = lastLayer(style.backgroundSize || "auto 100%");
     var tokens = size.split(/\s+/);
     var imageWidth = image.naturalWidth;
 
     if (tokens[0] === "cover" || tokens[0] === "contain") {
-      var scaleX = boxWidth / image.naturalWidth;
-      var scaleY = boxHeight / image.naturalHeight;
-      var scale = tokens[0] === "cover" ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
+      var sx = rect.width / image.naturalWidth;
+      var sy = rect.height / image.naturalHeight;
+      var scale = tokens[0] === "cover" ? Math.max(sx, sy) : Math.min(sx, sy);
       imageWidth = image.naturalWidth * scale;
     } else if (tokens[0] === "auto" && tokens[1]) {
-      var requestedHeight = parseLength(tokens[1], boxHeight);
+      var requestedHeight = parseLength(tokens[1], rect.height);
       if (requestedHeight !== null) imageWidth = image.naturalWidth * requestedHeight / image.naturalHeight;
     } else if (tokens[0] && tokens[0] !== "auto") {
-      var requestedWidth = parseLength(tokens[0], boxWidth);
+      var requestedWidth = parseLength(tokens[0], rect.width);
       if (requestedWidth !== null) imageWidth = requestedWidth;
       if (tokens[1] && tokens[1] !== "auto") {
-        var requestedImageHeight = parseLength(tokens[1], boxHeight);
+        var requestedImageHeight = parseLength(tokens[1], rect.height);
         if (requestedImageHeight !== null) imageWidth = image.naturalWidth * requestedImageHeight / image.naturalHeight;
       }
     }
 
-    var position = getLastLayer(style.backgroundPosition || "0% 50%");
-    var xToken = position.split(/\s+/)[0] || "50%";
-    var xPercent = positionPercent(xToken);
-    var imageLeft = (boxWidth - imageWidth) * xPercent / 100;
+    var position = lastLayer(style.backgroundPosition || "100% 50%").split(/\s+/);
+    var xPercent = positionPercent(position[0]);
+    var imageLeft = (rect.width - imageWidth) * xPercent / 100;
 
     return {
+      naturalWidth: image.naturalWidth,
+      naturalHeight: image.naturalHeight,
       width: imageWidth,
       left: imageLeft,
-      containerWidth: boxWidth,
-      naturalWidth: image.naturalWidth,
-      naturalHeight: image.naturalHeight
+      containerWidth: rect.width
     };
   }
 
-  async function buildProfile(hero, zoom) {
+  function buildLiveProfile(hero, zoom, layout) {
     var pseudo = window.getComputedStyle(hero, "::after");
-    var stops = parseHorizontalGradient(pseudo.backgroundImage);
-    if (!stops) return null;
+    var stops = parseGradient(pseudo.backgroundImage);
+    if (!stops || !layout || !layout.width) return null;
 
-    var layout = await getBackgroundImageLayout(hero);
-    if (!layout || !layout.width) return null;
+    /* Reconstruct the hero geometry at 100% zoom from the exact desktop hero
+       sizing rule. The fade is then expressed in percentages of the photo,
+       not percentages of the expanding viewport. */
+    var baseViewportHeight = window.innerHeight * zoom;
+    var baseHeroHeight = Math.max(545, Math.min(690, baseViewportHeight - 188));
+    var baseContainerWidth = layout.containerWidth * zoom;
+    var baseImageWidth = layout.naturalWidth * baseHeroHeight / layout.naturalHeight;
+    var position = lastLayer(window.getComputedStyle(hero).backgroundPosition || "100% 50%").split(/\s+/);
+    var baseImageLeft = (baseContainerWidth - baseImageWidth) * positionPercent(position[0]) / 100;
 
-    var mapWidth = layout.containerWidth;
-    var mapImageWidth = layout.width;
-    var mapImageLeft = layout.left;
+    if (!baseImageWidth || !baseContainerWidth) return null;
 
-    /* These two hero images must retain the 100%-zoom fade geometry even when
-       the page is first opened at 90%. Their desktop photo is sized by height,
-       so reconstruct the 100%-zoom hero box before mapping the gradient. */
-    if (uses100PercentBaseline(hero) && zoom >= 0.90 && zoom < 0.999 &&
-        layout.naturalWidth && layout.naturalHeight) {
-      var baselineZoom = zoom;
-      var baselineViewportHeight = window.innerHeight * baselineZoom;
-      var baselineHeroHeight = Math.max(545, Math.min(690, baselineViewportHeight - 188));
-      var baselineImageWidth = layout.naturalWidth * baselineHeroHeight / layout.naturalHeight;
-      var position = getLastLayer(window.getComputedStyle(hero).backgroundPosition || "0% 50%");
-      var xToken = position.split(/\s+/)[0] || "50%";
-      var xPercent = positionPercent(xToken);
-
-      mapWidth = layout.containerWidth * baselineZoom;
-      mapImageWidth = baselineImageWidth;
-      mapImageLeft = (mapWidth - mapImageWidth) * xPercent / 100;
-    }
-
-    var localStops = stops.map(function (stop) {
-      var absoluteX = mapWidth * stop.position / 100;
+    return stops.map(function (stop) {
+      var baseX = baseContainerWidth * stop.position / 100;
       return {
         color: stop.color,
-        position: ((absoluteX - mapImageLeft) / mapImageWidth) * 100
+        position: ((baseX - baseImageLeft) / baseImageWidth) * 100
       };
     });
-
-    return { stops: localStops };
   }
 
-  function profileKey(hero, index) {
-    var identity = hero.id || hero.className || String(index);
-    if (uses100PercentBaseline(hero)) {
-      var image = getImageUrl(window.getComputedStyle(hero).backgroundImage);
-      var gradient = window.getComputedStyle(hero, "::after").backgroundImage || "";
-      return "elven-product-hero-fade-profile-v2:" +
-        window.location.pathname + "|" + identity + "|" +
-        encodeURIComponent(image + "|" + gradient);
-    }
-    return PROFILE_PREFIX + window.location.pathname + "|" + identity;
-  }
-
-  function readProfile(hero, index) {
-    var raw = safeGet(window.localStorage, profileKey(hero, index));
-    if (!raw) return null;
-    try {
-      var parsed = JSON.parse(raw);
-      return parsed && Array.isArray(parsed.stops) && parsed.stops.length >= 2 ? parsed : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function writeProfile(hero, index, profile) {
-    if (!profile) return;
-    try { safeSet(window.localStorage, profileKey(hero, index), JSON.stringify(profile)); }
-    catch (_) {}
-  }
-
-  function ensureZoomStyle() {
+  function ensureStyle() {
     if (document.getElementById(STYLE_ID)) return;
     var style = document.createElement("style");
     style.id = STYLE_ID;
@@ -507,7 +452,7 @@ else init();
     document.head.appendChild(style);
   }
 
-  function clearZoomFix(heroes) {
+  function clearFix(heroes) {
     document.body.classList.remove("elven-product-hero-zoom-active");
     heroes.forEach(function (hero) {
       hero.classList.remove("elven-product-hero-zoom-target");
@@ -519,42 +464,27 @@ else init();
 
   async function refresh() {
     var thisRun = ++runNumber;
-    var heroes = Array.prototype.slice.call(document.querySelectorAll(".hero"));
+    var heroes = Array.prototype.slice.call(document.querySelectorAll(".hero.elven-category-hero, .hero.ingredient-hero"));
+    var zoom = currentZoom();
+    var desktop = window.matchMedia("(min-width:851px)").matches;
+    var shouldFix = desktop && zoom >= 0.90 && zoom < 0.999;
+
     if (!heroes.length) return;
+    clearFix(heroes);
+    if (!shouldFix) return;
 
-    var isDesktop = window.matchMedia("(min-width: 851px)").matches;
-    var zoom = (window.devicePixelRatio || baseDpr) / baseDpr;
-    var shouldFix = isDesktop && zoom >= 0.90 && zoom < 0.999;
-
-    if (!shouldFix) {
-      clearZoomFix(heroes);
-      if (isDesktop && zoom >= 0.999 && zoom <= 1.02) {
-        for (var i = 0; i < heroes.length; i++) {
-          var fresh = await buildProfile(heroes[i], zoom);
-          if (thisRun !== runNumber) return;
-          if (fresh) writeProfile(heroes[i], i, fresh);
-        }
-      }
-      return;
-    }
-
-    ensureZoomStyle();
+    ensureStyle();
     var active = false;
-    for (var j = 0; j < heroes.length; j++) {
-      var hero = heroes[j];
-      var profile = readProfile(hero, j);
-      if (!profile) {
-        profile = await buildProfile(hero, zoom);
-        if (thisRun !== runNumber) return;
-        if (profile) writeProfile(hero, j, profile);
-      }
+    for (var i = 0; i < heroes.length; i++) {
+      var hero = heroes[i];
+      var layout = await getImageLayout(hero);
+      if (thisRun !== runNumber) return;
+      if (!layout) continue;
+
+      var profile = buildLiveProfile(hero, zoom, layout);
       if (!profile) continue;
 
-      var layout = await getBackgroundImageLayout(hero);
-      if (thisRun !== runNumber) return;
-      if (!layout || !layout.width) continue;
-
-      var gradient = "linear-gradient(90deg," + profile.stops.map(function (stop) {
+      var gradient = "linear-gradient(90deg," + profile.map(function (stop) {
         return stop.color + " " + stop.position.toFixed(4) + "%";
       }).join(",") + ")";
 
@@ -564,21 +494,24 @@ else init();
       hero.classList.add("elven-product-hero-zoom-target");
       active = true;
     }
-
-    document.body.classList.toggle("elven-product-hero-zoom-active", active);
+    if (thisRun === runNumber) {
+      document.body.classList.toggle("elven-product-hero-zoom-active", active);
+    }
   }
 
   function scheduleRefresh() {
     window.clearTimeout(timer);
-    timer = window.setTimeout(refresh, 140);
+    timer = window.setTimeout(refresh, 160);
   }
 
   function start() {
     refresh();
     window.addEventListener("resize", scheduleRefresh, { passive: true });
     window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
-    if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleRefresh, { passive: true });
-    window.setTimeout(refresh, 450);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", scheduleRefresh, { passive: true });
+    }
+    window.setTimeout(refresh, 500);
   }
 
   if (document.readyState === "loading") {
