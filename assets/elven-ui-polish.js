@@ -205,3 +205,346 @@ else init();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+
+/* DESKTOP PRODUCT HERO FADE ZOOM ALIGNMENT — 90% TO 99%
+   Only activates below 100% desktop zoom on product pages. At 100% and on
+   mobile, the existing hero image, fade, layout and all other styles remain
+   unchanged. The fade is re-anchored to the actual rendered background image. */
+(function () {
+  "use strict";
+  if (window.__elvenProductHeroZoomFixV1) return;
+  window.__elvenProductHeroZoomFixV1 = true;
+
+  if (!/(?:^|\/)(?:[^/]+-product|product)\.html$/i.test(window.location.pathname)) return;
+
+  var BASE_KEY = "elven-product-hero-base-dpr-v1";
+  var PROFILE_PREFIX = "elven-product-hero-fade-profile-v1:";
+  var STYLE_ID = "elven-product-hero-zoom-fade-style-v1";
+  var BASE_DPRS = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4];
+  var INFERRED_ZOOMS = [0.90, 0.95, 0.99];
+  var runNumber = 0;
+  var timer = 0;
+
+  function safeGet(store, key) {
+    try { return store.getItem(key); } catch (_) { return null; }
+  }
+
+  function safeSet(store, key, value) {
+    try { store.setItem(key, value); } catch (_) {}
+  }
+
+  function inferBaseDpr(dpr) {
+    var candidates = [];
+    BASE_DPRS.forEach(function (base) {
+      INFERRED_ZOOMS.forEach(function (zoom) {
+        if (Math.abs(dpr - base * zoom) <= 0.012) {
+          candidates.push({ base: base, zoom: zoom });
+        }
+      });
+    });
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) {
+      if (a.zoom !== b.zoom) return a.zoom - b.zoom;
+      return Math.abs(dpr - a.base * a.zoom) - Math.abs(dpr - b.base * b.zoom);
+    });
+    return candidates[0].base;
+  }
+
+  function getBaseDpr() {
+    var stored = parseFloat(safeGet(window.sessionStorage, BASE_KEY) || "");
+    if (stored > 0) return stored;
+    var dpr = window.devicePixelRatio || 1;
+    var inferred = inferBaseDpr(dpr);
+    var base = inferred || dpr;
+    safeSet(window.sessionStorage, BASE_KEY, String(base));
+    return base;
+  }
+
+  var baseDpr = getBaseDpr();
+
+  function splitTopLevel(value) {
+    var result = [];
+    var depth = 0;
+    var quote = "";
+    var start = 0;
+    for (var i = 0; i < value.length; i++) {
+      var ch = value.charAt(i);
+      if (quote) {
+        if (ch === quote && value.charAt(i - 1) !== "\\") quote = "";
+        continue;
+      }
+      if (ch === "\"" || ch === "'") { quote = ch; continue; }
+      if (ch === "(") depth++;
+      else if (ch === ")") depth = Math.max(0, depth - 1);
+      else if (ch === "," && depth === 0) {
+        result.push(value.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    result.push(value.slice(start).trim());
+    return result.filter(Boolean);
+  }
+
+  function parseHorizontalGradient(value) {
+    var text = String(value || "");
+    var start = text.toLowerCase().indexOf("linear-gradient(");
+    if (start < 0) return null;
+    var open = text.indexOf("(", start);
+    var depth = 0;
+    var end = -1;
+    for (var i = open; i < text.length; i++) {
+      if (text.charAt(i) === "(") depth++;
+      else if (text.charAt(i) === ")") {
+        depth--;
+        if (depth === 0) { end = i; break; }
+      }
+    }
+    if (end < 0) return null;
+    var inside = text.slice(open + 1, end);
+    var comma = inside.indexOf(",");
+    if (comma < 0) return null;
+    var direction = inside.slice(0, comma).trim().toLowerCase();
+    if (direction !== "90deg" && direction !== "to right") return null;
+    var stopText = inside.slice(comma + 1);
+    var regex = /(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}|[a-zA-Z]+)\s+(-?\d+(?:\.\d+)?%)/g;
+    var stops = [];
+    var match;
+    while ((match = regex.exec(stopText)) !== null) {
+      stops.push({ color: match[1], position: parseFloat(match[2]) });
+    }
+    return stops.length >= 2 ? stops : null;
+  }
+
+  function getLastLayer(value) {
+    var layers = splitTopLevel(String(value || ""));
+    return layers.length ? layers[layers.length - 1] : "";
+  }
+
+  function getImageUrl(backgroundImage) {
+    var regex = /url\((?:"([^"]+)"|'([^']+)'|([^)]*))\)/g;
+    var urls = [];
+    var match;
+    while ((match = regex.exec(String(backgroundImage || ""))) !== null) {
+      urls.push((match[1] || match[2] || match[3] || "").trim());
+    }
+    return urls.length ? urls[urls.length - 1] : "";
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve) {
+      var image = new Image();
+      var finished = false;
+      var done = function (value) {
+        if (finished) return;
+        finished = true;
+        resolve(value);
+      };
+      image.onload = function () { done(image.naturalWidth && image.naturalHeight ? image : null); };
+      image.onerror = function () { done(null); };
+      image.src = url;
+      if (image.complete && image.naturalWidth && image.naturalHeight) done(image);
+    });
+  }
+
+  function parseLength(value, reference) {
+    if (!value || value === "auto") return null;
+    if (/%$/.test(value)) return reference * parseFloat(value) / 100;
+    if (/px$/.test(value)) return parseFloat(value);
+    var number = parseFloat(value);
+    return isFinite(number) ? number : null;
+  }
+
+  function positionPercent(value) {
+    value = String(value || "50%").toLowerCase();
+    if (value === "left") return 0;
+    if (value === "center") return 50;
+    if (value === "right") return 100;
+    if (/%$/.test(value)) return parseFloat(value);
+    return 50;
+  }
+
+  async function getBackgroundImageLayout(hero) {
+    var style = window.getComputedStyle(hero);
+    var url = getImageUrl(style.backgroundImage);
+    if (!url) return null;
+
+    var image;
+    try { image = await loadImage(new URL(url, document.baseURI).href); }
+    catch (_) { return null; }
+    if (!image) return null;
+
+    var rect = hero.getBoundingClientRect();
+    var boxWidth = rect.width;
+    var boxHeight = rect.height;
+    if (!boxWidth || !boxHeight) return null;
+
+    var size = getLastLayer(style.backgroundSize || "auto");
+    var tokens = size.split(/\s+/);
+    var imageWidth = image.naturalWidth;
+
+    if (tokens[0] === "cover" || tokens[0] === "contain") {
+      var scaleX = boxWidth / image.naturalWidth;
+      var scaleY = boxHeight / image.naturalHeight;
+      var scale = tokens[0] === "cover" ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
+      imageWidth = image.naturalWidth * scale;
+    } else if (tokens[0] === "auto" && tokens[1]) {
+      var requestedHeight = parseLength(tokens[1], boxHeight);
+      if (requestedHeight !== null) imageWidth = image.naturalWidth * requestedHeight / image.naturalHeight;
+    } else if (tokens[0] && tokens[0] !== "auto") {
+      var requestedWidth = parseLength(tokens[0], boxWidth);
+      if (requestedWidth !== null) imageWidth = requestedWidth;
+      if (tokens[1] && tokens[1] !== "auto") {
+        var requestedImageHeight = parseLength(tokens[1], boxHeight);
+        if (requestedImageHeight !== null) imageWidth = image.naturalWidth * requestedImageHeight / image.naturalHeight;
+      }
+    }
+
+    var position = getLastLayer(style.backgroundPosition || "0% 50%");
+    var xToken = position.split(/\s+/)[0] || "50%";
+    var xPercent = positionPercent(xToken);
+    var imageLeft = (boxWidth - imageWidth) * xPercent / 100;
+
+    return {
+      width: imageWidth,
+      left: imageLeft,
+      containerWidth: boxWidth
+    };
+  }
+
+  async function buildProfile(hero) {
+    var pseudo = window.getComputedStyle(hero, "::after");
+    var stops = parseHorizontalGradient(pseudo.backgroundImage);
+    if (!stops) return null;
+
+    var layout = await getBackgroundImageLayout(hero);
+    if (!layout || !layout.width) return null;
+
+    var localStops = stops.map(function (stop) {
+      var absoluteX = layout.containerWidth * stop.position / 100;
+      return {
+        color: stop.color,
+        position: ((absoluteX - layout.left) / layout.width) * 100
+      };
+    });
+
+    return { stops: localStops };
+  }
+
+  function profileKey(hero, index) {
+    var identity = hero.id || hero.className || String(index);
+    return PROFILE_PREFIX + window.location.pathname + "|" + identity;
+  }
+
+  function readProfile(hero, index) {
+    var raw = safeGet(window.localStorage, profileKey(hero, index));
+    if (!raw) return null;
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed && Array.isArray(parsed.stops) && parsed.stops.length >= 2 ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeProfile(hero, index, profile) {
+    if (!profile) return;
+    try { safeSet(window.localStorage, profileKey(hero, index), JSON.stringify(profile)); }
+    catch (_) {}
+  }
+
+  function ensureZoomStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent =
+      "@media (min-width:851px){" +
+      "body.elven-product-hero-zoom-active .elven-product-hero-zoom-target::after{" +
+      "top:0!important;bottom:auto!important;left:var(--elven-hero-fade-left)!important;" +
+      "right:auto!important;width:var(--elven-hero-fade-width)!important;height:100%!important;" +
+      "background:var(--elven-hero-fade-gradient)!important;" +
+      "}" +
+      "}";
+    document.head.appendChild(style);
+  }
+
+  function clearZoomFix(heroes) {
+    document.body.classList.remove("elven-product-hero-zoom-active");
+    heroes.forEach(function (hero) {
+      hero.classList.remove("elven-product-hero-zoom-target");
+      hero.style.removeProperty("--elven-hero-fade-left");
+      hero.style.removeProperty("--elven-hero-fade-width");
+      hero.style.removeProperty("--elven-hero-fade-gradient");
+    });
+  }
+
+  async function refresh() {
+    var thisRun = ++runNumber;
+    var heroes = Array.prototype.slice.call(document.querySelectorAll(".hero"));
+    if (!heroes.length) return;
+
+    var isDesktop = window.matchMedia("(min-width: 851px)").matches;
+    var zoom = (window.devicePixelRatio || baseDpr) / baseDpr;
+    var shouldFix = isDesktop && zoom >= 0.90 && zoom < 0.999;
+
+    if (!shouldFix) {
+      clearZoomFix(heroes);
+      if (isDesktop && zoom >= 0.999 && zoom <= 1.02) {
+        for (var i = 0; i < heroes.length; i++) {
+          var fresh = await buildProfile(heroes[i]);
+          if (thisRun !== runNumber) return;
+          if (fresh) writeProfile(heroes[i], i, fresh);
+        }
+      }
+      return;
+    }
+
+    ensureZoomStyle();
+    var active = false;
+    for (var j = 0; j < heroes.length; j++) {
+      var hero = heroes[j];
+      var profile = readProfile(hero, j);
+      if (!profile) {
+        profile = await buildProfile(hero);
+        if (thisRun !== runNumber) return;
+        if (profile) writeProfile(hero, j, profile);
+      }
+      if (!profile) continue;
+
+      var layout = await getBackgroundImageLayout(hero);
+      if (thisRun !== runNumber) return;
+      if (!layout || !layout.width) continue;
+
+      var gradient = "linear-gradient(90deg," + profile.stops.map(function (stop) {
+        return stop.color + " " + stop.position.toFixed(4) + "%";
+      }).join(",") + ")";
+
+      hero.style.setProperty("--elven-hero-fade-left", layout.left.toFixed(2) + "px");
+      hero.style.setProperty("--elven-hero-fade-width", layout.width.toFixed(2) + "px");
+      hero.style.setProperty("--elven-hero-fade-gradient", gradient);
+      hero.classList.add("elven-product-hero-zoom-target");
+      active = true;
+    }
+
+    document.body.classList.toggle("elven-product-hero-zoom-active", active);
+  }
+
+  function scheduleRefresh() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(refresh, 140);
+  }
+
+  function start() {
+    refresh();
+    window.addEventListener("resize", scheduleRefresh, { passive: true });
+    window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleRefresh, { passive: true });
+    window.setTimeout(refresh, 450);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
