@@ -7291,57 +7291,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     transform:translateX(-50%) rotate(45deg)!important;
   }
 }
-
-    /* ===== TWO DETAILS CARDS ABOVE, BRAND MEDIA BELOW ===== */
-    .common-details-grid{
-      display:grid !important;
-      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      align-items:stretch !important;
-      gap:1.25rem !important;
-    }
-    .common-details-grid .analysis-card,
-    .common-details-grid .storage-card{
-      grid-column:auto !important;
-      min-width:0;
-      width:100%;
-      height:100%;
-    }
-    .common-details-grid .details-image{
-      grid-column:1 / -1 !important;
-      grid-row:auto !important;
-      width:100% !important;
-      min-width:0;
-      min-height:0 !important;
-      height:auto !important;
-      aspect-ratio:16 / 9;
-      padding:0 !important;
-      overflow:hidden;
-      position:relative;
-      border-radius:20px;
-      background:#101814;
-    }
-    .common-details-grid .details-image img,
-    .common-details-grid .details-image #detailsVideo{
-      position:absolute;
-      inset:0;
-      width:100% !important;
-      height:100% !important;
-      min-height:0 !important;
-      max-height:none !important;
-      object-fit:contain !important;
-      background:#101814;
-    }
-    .common-details-grid .details-image #detailsVideo{display:none !important}
-    .common-details-grid .details-image img{display:block !important}
-    .common-details-grid .details-image.show-video #detailsVideo{display:block !important}
-    .common-details-grid .details-image.show-video #detailsImage{display:none !important}
-    @media(max-width:860px){
-      .common-details-grid{grid-template-columns:minmax(0,1fr) !important}
-      .common-details-grid .analysis-card,
-      .common-details-grid .storage-card,
-      .common-details-grid .details-image{grid-column:1 / -1 !important}
-    }
-
 </style>
 <script defer src="assets/elven-language-switch.js?v=20261111-home-nav-canonical-v2"></script>
 </body>
