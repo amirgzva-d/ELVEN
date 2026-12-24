@@ -3240,6 +3240,11 @@ img{max-width:100%;display:block}
       <a href="index.html#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span>محصولات</span></a>
       <a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><span>درباره ما</span></a>
     </nav>
+
+    <a class="desktop-footer-brand" href="https://www.mohajer-foodstuff.com/index.html" aria-label="بازرگانی مهاجر — صفحه اصلی">
+      <strong>بازرگانی مهاجر <span>MOHAJER TRADING GROUP</span></strong>
+      <p>محصولات غذایی ممتاز ایرانی، با دقت انتخاب و برای تجارت بین‌المللی مطمئن آماده می‌شوند.</p>
+    </a>
   </div>
 
   <div class="footer-container">
@@ -4421,10 +4426,11 @@ document.addEventListener("DOMContentLoaded",()=>{
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 8px !important;
-    flex: 0 0 164px !important;
-    min-width: 0 !important;
+    gap: 9px !important;
+    flex: 0 0 208px !important;
+    min-width: 208px !important;
     padding: 0 16px 0 0 !important;
+    box-sizing: border-box !important;
   }
   .desktop-footer-social-link {
     display: inline-flex !important;
@@ -4587,12 +4593,62 @@ document.addEventListener("DOMContentLoaded",()=>{
     stroke-linecap: round !important;
     stroke-linejoin: round !important;
   }
+
+  /* Right-side desktop identity panel. Mobile footer is intentionally untouched. */
+  .desktop-footer-brand {
+    display: flex !important;
+    flex: 0 0 390px !important;
+    min-width: 0 !important;
+    min-height: 62px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    gap: 5px !important;
+    margin-left: 18px !important;
+    padding: 0 0 0 22px !important;
+    border-left: 1px solid rgba(201,163,90,.58) !important;
+    color: #f7f5ed !important;
+    text-align: right !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+  }
+  .desktop-footer-brand strong {
+    display: block !important;
+    color: #f7f5ed !important;
+    font-family: var(--fa, Tahoma, sans-serif) !important;
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+  }
+  .desktop-footer-brand strong span {
+    margin-right: 7px !important;
+    color: #d7bd82 !important;
+    font-family: var(--en, Arial, sans-serif) !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    letter-spacing: .65px !important;
+  }
+  .desktop-footer-brand p {
+    margin: 0 !important;
+    color: #d4e0d8 !important;
+    font-family: var(--fa, Tahoma, sans-serif) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.8 !important;
+    white-space: nowrap !important;
+  }
+  .desktop-footer-brand:hover strong { color: #e8c985 !important; }
 }
 
 @media (min-width: 1200px) and (max-width: 1399px) {
   footer.site-footer,
   footer.site-foot.contact-page-expanded-footer { padding-left: 18px !important; padding-right: 18px !important; }
-  .desktop-footer-social { flex-basis: 145px !important; gap: 7px !important; }
+  .desktop-footer-social { flex-basis: 190px !important; min-width: 190px !important; gap: 7px !important; }
+  .desktop-footer-brand { flex-basis: 300px !important; margin-left: 10px !important; padding-left: 12px !important; }
+  .desktop-footer-brand strong { font-size: 14px !important; }
+  .desktop-footer-brand strong span { font-size: 9px !important; }
+  .desktop-footer-brand p { font-size: 10px !important; white-space: normal !important; }
   .desktop-footer-social-link {
     flex-basis: 35px !important; width: 35px !important; height: 35px !important;
     min-width: 35px !important; min-height: 35px !important;
@@ -4624,7 +4680,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     justify-content: space-between !important;
     row-gap: 8px !important;
   }
-  .desktop-footer-social { flex-basis: 146px !important; gap: 6px !important; }
+  .desktop-footer-social { flex-basis: 178px !important; min-width: 178px !important; gap: 6px !important; }
+  .desktop-footer-brand { display: none !important; }
   .desktop-footer-social-link {
     flex-basis: 34px !important; width: 34px !important; height: 34px !important;
     min-width: 34px !important; min-height: 34px !important; border-radius: 10px !important;
