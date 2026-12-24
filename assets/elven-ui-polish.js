@@ -265,7 +265,7 @@ else init();
 
   function uses100PercentBaseline(hero) {
     var path = window.location.pathname;
-    return /(?:^|\\/)(?:glucose-starch|milk-powder)-product\\.html$/i.test(path) &&
+    return /(?:^|\/)(?:glucose-starch|milk-powder)-product\.html$/i.test(path) &&
       hero && hero.classList &&
       (hero.classList.contains("ingredient-hero") ||
        hero.classList.contains("elven-category-hero"));
