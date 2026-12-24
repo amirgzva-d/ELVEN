@@ -1427,3 +1427,88 @@
     background: none !important;
   }
 }
+
+
+/* elven-desktop-footer-ltr-mirror-v1
+   Mirror the complete desktop footer for English and Russian.
+   Persian and Arabic (RTL), and all mobile layouts, remain unchanged. */
+@media (min-width: 901px) {
+  html[lang="en"] footer.site-footer > .footer-container,
+  html[lang="ru"] footer.site-footer > .footer-container {
+    direction: ltr !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-brand-block,
+  html[lang="ru"] footer.site-footer .footer-brand-block,
+  html[lang="en"] footer.site-footer .footer-col,
+  html[lang="ru"] footer.site-footer .footer-col {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-logo,
+  html[lang="ru"] footer.site-footer .footer-logo {
+    direction: ltr !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-col h4::after,
+  html[lang="ru"] footer.site-footer .footer-col h4::after {
+    right: auto !important;
+    left: 0 !important;
+    background: linear-gradient(90deg, #c9a35a, transparent) !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-contact-item,
+  html[lang="ru"] footer.site-footer .footer-contact-item {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-contact-item > div,
+  html[lang="ru"] footer.site-footer .footer-contact-item > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  /* In LTR, show the field label first and its phone/email value below it. */
+  html[lang="en"] footer.site-footer .footer-contact-item div small,
+  html[lang="ru"] footer.site-footer .footer-contact-item div small {
+    order: 1 !important;
+    text-align: left !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-contact-item div strong,
+  html[lang="ru"] footer.site-footer .footer-contact-item div strong {
+    order: 2 !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-social-links,
+  html[lang="ru"] footer.site-footer .footer-social-links {
+    direction: ltr !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  /* Put the social icons at the left edge; keep their caption at the right end. */
+  html[lang="en"] footer.site-footer .footer-social-caption,
+  html[lang="ru"] footer.site-footer .footer-social-caption {
+    order: 99 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    text-align: right !important;
+  }
+
+  html[lang="en"] footer.site-footer .footer-bottom,
+  html[lang="ru"] footer.site-footer .footer-bottom {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+}
