@@ -252,6 +252,46 @@
     document.head.appendChild(link);
   }
 
+  function updateDesktopFooterIdentity(locale) {
+    const brand = document.querySelector("footer.site-footer .desktop-footer-brand");
+    if (!brand) return;
+
+    const content = {
+      fa: {
+        title: "بازرگانی مهاجر",
+        description: "محصولات غذایی ممتاز ایرانی، با دقت انتخاب و برای تجارت بین‌المللی مطمئن آماده می‌شوند."
+      },
+      en: {
+        title: "Mohajer Trading Group",
+        description: "Premium Iranian food products, carefully selected and prepared for reliable international trade."
+      },
+      ar: {
+        title: "مجموعة مهاجر التجارية",
+        description: "منتجات غذائية إيرانية ممتازة، تُختار بعناية وتُجهّز لتجارة دولية موثوقة."
+      },
+      ru: {
+        title: "Торговая группа «Мохаджер»",
+        description: "Отборные иранские продукты питания, тщательно подобранные и подготовленные для надёжной международной торговли."
+      }
+    }[locale] || {
+      title: "بازرگانی مهاجر",
+      description: "محصولات غذایی ممتاز ایرانی، با دقت انتخاب و برای تجارت بین‌المللی مطمئن آماده می‌شوند."
+    };
+
+    const direction = (locale === "en" || locale === "ru") ? "ltr" : "rtl";
+    const title = brand.querySelector("strong");
+    const description = brand.querySelector("p");
+
+    brand.setAttribute("dir", direction);
+    brand.setAttribute("lang", locale);
+    if (title) title.textContent = content.title;
+    if (description) {
+      description.textContent = content.description;
+      description.setAttribute("dir", direction);
+      description.setAttribute("lang", locale);
+    }
+  }
+
   function setPageDirection(locale) {
     const isEnglish = locale === "en";
     const isRussian = locale === "ru";
@@ -268,6 +308,7 @@
     }
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
+    updateDesktopFooterIdentity(locale);
     if (isEnglish) ensureEnglishLayoutStyles();
     if (isRussian) ensureRussianLayoutStyles();
   }
