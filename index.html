@@ -4869,6 +4869,28 @@ document.addEventListener("DOMContentLoaded",()=>{
     line-height: 1.8 !important;
   }
 }
+
+  footer.site-footer .desktop-footer-brand[dir="rtl"] {
+    align-items: flex-end !important;
+    text-align: right !important;
+  }
+
+  footer.site-footer .desktop-footer-brand[dir="ltr"] {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  footer.site-footer .desktop-footer-brand[dir="rtl"] > strong,
+  footer.site-footer .desktop-footer-brand[dir="rtl"] > p {
+    direction: rtl !important;
+    text-align: right !important;
+  }
+
+  footer.site-footer .desktop-footer-brand[dir="ltr"] > strong,
+  footer.site-footer .desktop-footer-brand[dir="ltr"] > p {
+    direction: ltr !important;
+    text-align: left !important;
+  }
 </style>
 
 </body>
