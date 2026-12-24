@@ -4021,17 +4021,22 @@
     .common-details-grid .details-image #detailsVideo{
       position:absolute;
       inset:0;
-      display:block;
       width:100% !important;
       height:100% !important;
       min-height:0 !important;
       max-height:none !important;
     }
-    .common-details-grid .details-image img{object-fit:cover}
+    .common-details-grid .details-image img{
+      display:block;
+      object-fit:cover;
+    }
     .common-details-grid .details-image #detailsVideo{
+      display:none;
       object-fit:contain !important;
       background:#101814;
     }
+    .common-details-grid .details-image.show-video #detailsVideo{display:block}
+    .common-details-grid .details-image.show-video #detailsImage{display:none}
     @media(max-width:900px){
       .common-details-grid{
         grid-template-columns:minmax(0,1fr) !important;
