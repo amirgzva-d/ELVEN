@@ -46,3 +46,21 @@ padding:126px clamp(20px,4vw,68px) 0;font-size:12px;font-weight:650;color:#77877
       0 0 27px 4px var(--card-glow);
   }
 }
+
+
+/* Department cards: one restrained gold edge and halo to separate the
+   white cards from the pale section background. No layout or content changes. */
+.departments-standalone .elven-dept-card {
+  border-color: rgba(201,163,90,.58);
+  box-shadow:
+    0 10px 24px rgba(10,58,44,.06),
+    0 0 0 1px rgba(201,163,90,.42),
+    0 0 18px 1px rgba(201,163,90,.16);
+}
+.departments-standalone .elven-dept-card:hover {
+  border-color: rgba(201,163,90,.82);
+  box-shadow:
+    0 22px 42px rgba(18,53,39,.12),
+    0 0 0 1px rgba(201,163,90,.72),
+    0 0 25px 3px rgba(201,163,90,.24);
+}
