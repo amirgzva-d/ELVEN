@@ -101,7 +101,7 @@
         '    stroke-linejoin: round !important;',
         '  }',
         '}'
-      ].join('\\n');
+      ].join(' ');
       (document.head || document.documentElement).appendChild(style);
     }
 
