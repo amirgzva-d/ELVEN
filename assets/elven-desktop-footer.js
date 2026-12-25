@@ -185,7 +185,7 @@
     /* Give the dedicated contact page the same four-column desktop footer.
        Keep its original classes so the approved mobile footer remains in control on phones. */
     var compactContactFooter = document.querySelector('footer.site-foot.contact-page-expanded-footer');
-    if (compactContactFooter && !compactContactFooter.querySelector('.footer-container')) {
+    if (compactContactFooter && !compactContactFooter.querySelector('.footer-container') && !compactContactFooter.querySelector('.desktop-footer-strip')) {
       compactContactFooter.classList.add('site-footer');
       compactContactFooter.innerHTML = contactFooterMarkup();
     }
