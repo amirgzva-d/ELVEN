@@ -4261,27 +4261,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 </script>
 
-<script id="elven-unified-nav-link-close">
-(function(){
-  if(window.__elvenUnifiedNavLinkClose) return;
-  window.__elvenUnifiedNavLinkClose = true;
-  document.addEventListener("click", function(event){
-    const link = event.target.closest("#primaryNav a");
-    if(!link) return;
-    const nav = document.getElementById("primaryNav");
-    const backdrop = document.querySelector(".mobile-menu-backdrop");
-    const toggles = document.querySelectorAll(".mobile-toggle[data-menu], #siteHeader .mobile-toggle, .header .mobile-toggle");
-    nav?.classList.remove("mobile-open", "elven-mobile-drawer-portal");
-    backdrop?.classList.remove("is-visible", "elven-mobile-backdrop-portal");
-    toggles.forEach(toggle => {
-      toggle.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "منو");
-    });
-    document.body.classList.remove("menu-drawer-open", "pd-menu-open");
-  }, true);
-})();
-</script>
 <script defer src="assets/elven-mobile-drawer-fix.js?v=20261109-link-reset-v4"></script>
 <script defer src="assets/elven-language-switch.js?v=20261224-footer-locale-direction-v1"></script>
 <script defer src="assets/elven-preloader.js?v=20261216-simple-loading"></script>
