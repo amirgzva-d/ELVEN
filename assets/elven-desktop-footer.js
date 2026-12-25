@@ -56,6 +56,55 @@
     if (window.matchMedia && !window.matchMedia('(min-width: 901px)').matches) return;
     if (document.querySelector('.back-top, .elven-desktop-back-top')) return;
 
+    /* Some product pages load this script without the shared footer stylesheet.
+       Keep the back-to-top control out of normal document flow on every desktop page. */
+    var styleId = 'elven-desktop-back-top-runtime-style';
+    if (!document.getElementById(styleId)) {
+      var style = document.createElement('style');
+      style.id = styleId;
+      style.textContent = [
+        '@media (min-width: 901px) {',
+        '  .elven-desktop-back-top {',
+        '    position: fixed !important;',
+        '    z-index: 950 !important;',
+        '    left: 26px !important;',
+        '    bottom: 26px !important;',
+        '    display: grid !important;',
+        '    place-items: center !important;',
+        '    box-sizing: border-box !important;',
+        '    width: 52px !important;',
+        '    height: 52px !important;',
+        '    padding: 0 !important;',
+        '    border: 0 !important;',
+        '    border-radius: 50% !important;',
+        '    background: var(--green, #0a5c46) !important;',
+        '    color: #fff !important;',
+        '    box-shadow: 0 16px 34px rgba(10,92,70,.28) !important;',
+        '    cursor: pointer !important;',
+        '    opacity: 0 !important;',
+        '    transform: translateY(20px) !important;',
+        '    pointer-events: none !important;',
+        '    transition: opacity .25s ease, transform .25s ease !important;',
+        '  }',
+        '  .elven-desktop-back-top.is-visible {',
+        '    opacity: 1 !important;',
+        '    transform: none !important;',
+        '    pointer-events: auto !important;',
+        '  }',
+        '  .elven-desktop-back-top svg {',
+        '    width: 20px !important;',
+        '    height: 20px !important;',
+        '    stroke: currentColor !important;',
+        '    fill: none !important;',
+        '    stroke-width: 2 !important;',
+        '    stroke-linecap: round !important;',
+        '    stroke-linejoin: round !important;',
+        '  }',
+        '}'
+      ].join('\\n');
+      (document.head || document.documentElement).appendChild(style);
+    }
+
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'elven-desktop-back-top';
