@@ -248,7 +248,7 @@
     const link = document.createElement("link");
     link.id = "elvenRussianLtrStyles";
     link.rel = "stylesheet";
-    link.href = (route.basePath || "") + "/assets/elven-russian-ltr.css?v=20261111-ru-home-centered-v5";
+    link.href = (route.basePath || "") + "/assets/elven-russian-ltr.css?v=20261225-cleanup-russian-layout-v1";
     document.head.appendChild(link);
   }
 
