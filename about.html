@@ -299,7 +299,6 @@ img{max-width:100%;display:block}
 .back-top:hover{background:#0c6c52;transform:translateY(-5px) scale(1.08);box-shadow:0 22px 44px rgba(10,92,70,.42)}
 .back-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-
 /* ===== HERO COPY SAFE DESKTOP POSITION =====
    Keep text in the empty left area so it never covers the product composition. */
 @media(min-width:1201px){
@@ -516,7 +515,6 @@ img{max-width:100%;display:block}
   [data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important}
 }
 
-
 /* ===== RESTORED YEAST FEATURED CARD — previous two-panel live slider ===== */
 .category-card--featured{
   grid-column:span 2 !important;
@@ -644,7 +642,6 @@ img{max-width:100%;display:block}
     min-height:205px !important;
   }
 }
-
 
 /* ===== CLEAN YEAST FEATURED CARD — natural image, copy in empty area ===== */
 .category-card--featured{
@@ -809,7 +806,6 @@ img{max-width:100%;display:block}
   }
 }
 
-
 /* ===== YEAST CARD LEFT COPY + TEXT-ONLY CTA ===== */
 .category-card--featured .featured-copy{
   top:22px !important;
@@ -881,7 +877,6 @@ img{max-width:100%;display:block}
     bottom:12px !important;
   }
 }
-
 
 /* ===== FINAL YEAST GLASS DETAILS CTA ===== */
 .category-card--featured .featured-link.product-details-link{
@@ -959,12 +954,10 @@ img{max-width:100%;display:block}
   }
 }
 
-
 /* ===== REMOVE HERO BACKGROUND HALO ===== */
 .hero .hero-shapes{
   display:none !important;
 }
-
 
 /* ===== FINAL HOMEPAGE HERO + FOOTER CLEANUP ===== */
 
@@ -1034,16 +1027,12 @@ img{max-width:100%;display:block}
   }
 }
 
-
-
-
 /* ===== STABLE HOMEPAGE HERO SCROLL ===== */
 .hero .hero-image{
   transform:none !important;
   will-change:auto !important;
   backface-visibility:hidden;
 }
-
 
 /* ===== DESKTOP HEADER NAV POSITION FIX ===== */
 @media (min-width: 901px){
@@ -1255,7 +1244,6 @@ img{max-width:100%;display:block}
   background-position:center center !important;
   background-repeat:no-repeat !important;
 }
-
 
 /* Homepage category cards: natural photo proportions, without forced tall rows.
    The main product photos use a roughly 3:2 composition; let the media box
@@ -1888,7 +1876,6 @@ body.mh-about-page{background:#f3f7f3}
 }
 </style>
 
-
 <style id="mh-about-mobile-intro-polish">
 /* Mobile-only refinement for the opening About section. Desktop and later sections stay unchanged. */
 @media (max-width: 780px) {
@@ -2345,24 +2332,6 @@ body.mh-about-page{background:#f3f7f3}
 <script defer src="assets/mohajer-story.js"></script>
 <script defer src="assets/elven-mobile-reference-footer.js?v=20261110-site-nav-v1"></script>
 
-<script id="elven-unified-mobile-navigation-script">
-(()=>{
-  const navs=['.header .nav','.site-header .main-nav','.masthead .primary-nav'];
-  const toggles=['[data-menu]','#menuToggle','#contactNavToggle'];
-  const nav=()=>document.querySelector(navs.join(','));
-  const toggle=()=>document.querySelector(toggles.join(','));
-  const isOpen=()=>{const n=nav();return !!n&&(n.classList.contains('mobile-open')||n.classList.contains('is-open'));};
-  const sync=()=>document.body.classList.toggle('menu-drawer-open',isOpen());
-  document.addEventListener('click',e=>{
-    if(e.target.closest(toggles.join(','))){queueMicrotask(sync);return;}
-    if(e.target.closest(navs.join(','))&&e.target.closest('a')){document.body.classList.remove('menu-drawer-open');return;}
-    if(document.body.classList.contains('menu-drawer-open')&&!e.target.closest(navs.join(','))){const t=toggle();if(t)t.click();document.body.classList.remove('menu-drawer-open');}
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&document.body.classList.contains('menu-drawer-open')){const t=toggle();if(t)t.click();document.body.classList.remove('menu-drawer-open');}
-  });
-})();
-</script>
 <script id="elven-language-picker-shared-script">
 document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll(".language-picker").forEach(picker=>{
@@ -2402,27 +2371,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 </script>
 
-<script id="elven-unified-nav-link-close">
-(function(){
-  if(window.__elvenUnifiedNavLinkClose) return;
-  window.__elvenUnifiedNavLinkClose = true;
-  document.addEventListener("click", function(event){
-    const link = event.target.closest("#primaryNav a");
-    if(!link) return;
-    const nav = document.getElementById("primaryNav");
-    const backdrop = document.querySelector(".mobile-menu-backdrop");
-    const toggles = document.querySelectorAll(".mobile-toggle[data-menu], #siteHeader .mobile-toggle, .header .mobile-toggle");
-    nav?.classList.remove("mobile-open", "elven-mobile-drawer-portal");
-    backdrop?.classList.remove("is-visible", "elven-mobile-backdrop-portal");
-    toggles.forEach(toggle => {
-      toggle.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "منو");
-    });
-    document.body.classList.remove("menu-drawer-open", "pd-menu-open");
-  }, true);
-})();
-</script>
 <script defer src="assets/elven-mobile-drawer-fix.js?v=20261109-link-reset-v4"></script>
 
 <style id="elven-language-dropdown-position-fix">
@@ -2479,7 +2427,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 </style>
 <script defer src="assets/elven-language-switch.js?v=20261224-footer-locale-direction-v1"></script>
 <script defer src="assets/elven-preloader.js?v=20261216-wheat-loading"></script>
-
 
 <style id="elven-desktop-compact-footer-v1">
 @media (min-width: 901px) {
@@ -2891,7 +2838,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   .mh-about-page .mh-about-intro-copy { order: 3; }
 }
 </style>
-
 
 <style id="mh-about-desktop-photo-left-text-right-v2">
 /* Desktop only: team photo on the left, title and full story grouped on the right. */
