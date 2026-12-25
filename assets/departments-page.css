@@ -33,8 +33,9 @@ padding:126px clamp(20px,4vw,68px) 0;font-size:12px;font-weight:650;color:#77877
     --card-glow: rgba(39,81,109,.13);
   }
   .departments-standalone .elven-dept-card--petro {
-    --card-outline: rgba(174,130,68,.25);
-    --card-glow: rgba(201,163,90,.15);
+    /* Match Food Industry's green halo exactly, as requested. */
+    --card-outline: rgba(10,101,77,.22);
+    --card-glow: rgba(10,101,77,.12);
   }
   .departments-standalone .elven-dept-card:hover {
     transform: translateY(-7px);
