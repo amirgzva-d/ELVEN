@@ -1585,13 +1585,13 @@ img{max-width:100%;display:block}
   </a>
 
   <nav class="nav" id="primaryNav" aria-label="منوی اصلی">
-    <a href="https://www.mohajer-foodstuff.com/#home">خانه</a>
-    <a href="https://www.mohajer-foodstuff.com/#products">محصولات</a>
-    <a href="departments.html">دپارتمان‌ها</a>
-    
-    <a class="active" href="departments.html" aria-current="page">دپارتمان‌ها</a>
-    <a href="contact.html">تماس</a>
+    <a href="https://www.mohajer-foodstuff.com/#home" data-nav-target="home">خانه</a>
+    <a href="https://www.mohajer-foodstuff.com/#products" data-nav-target="products">محصولات</a>
+    <a class="active" href="departments.html" data-nav-target="departments" aria-current="page">دپارتمان‌ها</a>
+    <a href="about.html" data-nav-target="about">درباره ما</a>
+    <a href="contact.html" data-nav-target="contact">تماس با ما</a>
   </nav>
+  <button class="mobile-menu-backdrop" type="button" aria-label="بستن منو" aria-hidden="true" tabindex="-1"></button>
 
   <div class="header-actions">
     
@@ -1604,7 +1604,7 @@ img{max-width:100%;display:block}
 <button type="button" class="language-option" role="menuitem" aria-disabled="false" data-language="ru"><span class="language-flag">🇷🇺</span><span>Русский</span><span class="language-status">تغییر</span></button>
 </div></div></div>
 
-  <button class="mobile-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primaryNav" data-menu>
+  <button type="button" class="mobile-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primaryNav" data-menu>
     <span></span>
   </button>
 </header>
@@ -1785,13 +1785,22 @@ img{max-width:100%;display:block}
 </div>
 <button class="back-top" id="backTop" type="button" aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
-(()=>{const header=document.getElementById('siteHeader'),nav=document.getElementById('primaryNav'),btn=document.querySelector('[data-menu]'),back=document.getElementById('backTop'),bar=document.getElementById('scrollProgress');
-const update=()=>{header?.classList.toggle('is-scrolled',scrollY>24);back?.classList.toggle('is-visible',scrollY>230);if(bar){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'}};
-btn?.addEventListener('click',()=>{const open=nav.classList.toggle('mobile-open');btn.setAttribute('aria-expanded',String(open))});
-nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('mobile-open')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav?.classList.remove('mobile-open');btn?.setAttribute('aria-expanded','false')}});
-back?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-addEventListener('scroll',update,{passive:true});update()})();
+(()=>{
+ const header=document.getElementById('siteHeader');
+ const back=document.getElementById('backTop');
+ const bar=document.getElementById('scrollProgress');
+ const update=()=>{
+   header?.classList.toggle('is-scrolled',scrollY>24);
+   back?.classList.toggle('is-visible',scrollY>230);
+   if(bar){
+     const max=document.documentElement.scrollHeight-innerHeight;
+     bar.style.width=(max>0?scrollY/max*100:0)+'%';
+   }
+ };
+ back?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ addEventListener('scroll',update,{passive:true});
+ update();
+})();
 </script>
 <script defer src="assets/elven-mobile-reference-footer.js?v=20261110-site-nav-v1"></script>
 
@@ -1873,7 +1882,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   }, true);
 })();
 </script>
-<script defer src="assets/elven-mobile-drawer-fix.js?v=20261109-hamburger-reset-v3"></script>
+<script defer src="assets/elven-mobile-drawer-fix.js?v=20261109-link-reset-v4"></script>
 
 <style id="elven-language-dropdown-position-fix">
 /* Desktop: keep the language card below its trigger, away from the viewport edge. */
@@ -1937,7 +1946,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 }
 </style>
-<script defer src="assets/elven-language-switch.js?v=20261111-home-nav-canonical-v2"></script>
+<script defer src="assets/elven-language-switch.js?v=20261224-footer-locale-direction-v1"></script>
 
 
 <style id="elven-desktop-compact-footer-v1">
