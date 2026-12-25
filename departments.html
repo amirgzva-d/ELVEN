@@ -2237,4 +2237,20 @@ document.addEventListener("DOMContentLoaded",()=>{
   footer .desktop-footer-strip { display: none !important; }
 }
 </style>
+
+<!-- DEPARTMENTS DESKTOP FOOTER: show only the approved About-page strip. -->
+<style id="departments-desktop-footer-single-render-v1">
+@media (min-width: 901px) {
+  body.departments-standalone footer#contact.site-footer > .footer-container,
+  body.departments-standalone footer#contact.site-footer > .footer-bottom {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.departments-standalone footer#contact.site-footer > .desktop-footer-strip {
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+</style>
+
 </body></html>
