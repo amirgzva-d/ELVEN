@@ -896,6 +896,31 @@ body{background:#f4f6f8}
 
 
 
+
+/* EN contact phone alignment: keep all three name/number pairs on matching columns. */
+#contactInfo .info-tile.hot .contact-phone-row .contact-phone-details{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) max-content !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  flex:1 1 0 !important;
+  width:100% !important;
+  min-width:0 !important;
+  gap:10px !important;
+  direction:ltr !important;
+  text-align:left !important;
+}
+#contactInfo .info-tile.hot .contact-phone-row .contact-person-name{
+  justify-self:start !important;
+  text-align:left !important;
+  min-width:0 !important;
+}
+#contactInfo .info-tile.hot .contact-phone-row .contact-phone-number{
+  justify-self:end !important;
+  text-align:right !important;
+  white-space:nowrap !important;
+}
+
 </style>
 <style id="elven-exact-home-header-css">
 .header{position:fixed;top:0;left:0;right:0;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,4vw,58px);background:transparent;z-index:1000;transition:background .35s ease,box-shadow .35s ease,height .3s ease}
