@@ -253,7 +253,7 @@
   }
 
   function updateDesktopFooterIdentity(locale) {
-    const brand = document.querySelector("footer.site-footer .desktop-footer-brand");
+    const brand = document.querySelector("footer.site-footer .desktop-footer-brand, footer.site-foot.contact-page-expanded-footer .desktop-footer-brand, footer.catalog-contact-footer .desktop-footer-brand");
     if (!brand) return;
 
     const content = {
