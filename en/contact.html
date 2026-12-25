@@ -894,34 +894,7 @@ body{background:#f4f6f8}
   #contactInfo .info-tile.hot .contact-phone-number{font-size:9px}
 }
 
-/* English contact card: align each name and phone number on one shared row. */
-@media (min-width:601px) {
-  html[lang="en"] #contactInfo .info-tile.hot .contact-phone-row {
-    justify-content:stretch !important;
-    width:100% !important;
-    gap:9px !important;
-  }
-  html[lang="en"] #contactInfo .info-tile.hot .contact-phone-details {
-    display:grid !important;
-    grid-template-columns:minmax(0,1fr) max-content !important;
-    align-items:center !important;
-    flex:1 1 auto !important;
-    width:100% !important;
-    min-width:0 !important;
-    gap:8px !important;
-    direction:ltr !important;
-    text-align:left !important;
-  }
-  html[lang="en"] #contactInfo .info-tile.hot .contact-person-name {
-    min-width:0 !important;
-    text-align:left !important;
-  }
-  html[lang="en"] #contactInfo .info-tile.hot .contact-phone-details .contact-phone-number {
-    justify-self:end !important;
-    text-align:right !important;
-    white-space:nowrap !important;
-  }
-}
+
 
 </style>
 <style id="elven-exact-home-header-css">
