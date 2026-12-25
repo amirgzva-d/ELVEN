@@ -1,0 +1,101 @@
+/* ELVEN shared desktop header alignment.
+   Mirrors the homepage header distribution without changing page-specific colors
+   or the mobile navigation / product-detail header variants. */
+@media (min-width: 769px) {
+  header#siteHeader.header {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(12px, 1.4vw, 24px) !important;
+    padding-inline: clamp(18px, 2.6vw, 42px) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  header#siteHeader.header > .brand {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+  }
+  header#siteHeader.header > .nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(12px, 1.55vw, 24px) !important;
+    white-space: nowrap !important;
+  }
+  header#siteHeader.header > .nav > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(12px, 1.05vw, 14px) !important;
+    padding: 8px 1px !important;
+    line-height: 1.5 !important;
+  }
+  header#siteHeader.header > .header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+  header#siteHeader.header .language-picker,
+  header#siteHeader.header .cta-quote {
+    flex-shrink: 0 !important;
+  }
+  header#siteHeader.header > .mobile-toggle {
+    display: none !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1050px) {
+  header#siteHeader.header {
+    padding-inline: 14px !important;
+    gap: 10px !important;
+  }
+  header#siteHeader.header > .brand { gap: 8px !important; }
+  header#siteHeader.header .brand-mark {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  header#siteHeader.header .brand-text strong { font-size: 14px !important; }
+  header#siteHeader.header .brand-text small {
+    font-size: 6px !important;
+    letter-spacing: 1.3px !important;
+  }
+  header#siteHeader.header > .nav { gap: 10px !important; }
+  header#siteHeader.header > .nav > a { font-size: 11.5px !important; }
+  header#siteHeader.header .cta-quote {
+    padding: 8px 10px !important;
+    font-size: 10.5px !important;
+  }
+  header#siteHeader.header .cta-quote svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+/* The Departments header sits over a light page background. */
+body.departments-standalone header#siteHeader.header {
+  background: rgba(252, 251, 247, .97) !important;
+  border-bottom: 1px solid rgba(10, 92, 70, .10) !important;
+  box-shadow: 0 8px 30px rgba(10, 58, 44, .08) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
+  backdrop-filter: saturate(140%) blur(14px) !important;
+}
+body.departments-standalone header#siteHeader.header .brand-text strong {
+  color: #0a3a2c !important;
+}
+body.departments-standalone header#siteHeader.header .brand-text small {
+  color: #6b7c75 !important;
+}
+body.departments-standalone header#siteHeader.header > .nav > a {
+  color: #31433f !important;
+}
+body.departments-standalone header#siteHeader.header > .nav > a:hover,
+body.departments-standalone header#siteHeader.header > .nav > a.active,
+body.departments-standalone header#siteHeader.header > .nav > a[aria-current="page"] {
+  color: #0a5c46 !important;
+}
+body.departments-standalone header#siteHeader.header > .nav > a::after {
+  background: #0a5c46 !important;
+}
