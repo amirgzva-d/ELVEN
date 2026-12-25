@@ -840,10 +840,7 @@ html.elven-russian-layout body .pd-overlay .pd-bottom-actions {
     font-style:normal!important;
     font-weight:800!important;
   }
-  html.elven-russian-layout body:has(.home-quick-categories) .hero .hero-content h1 em::after{
-    display:none!important;
-    content:none!important;
-  }
+
   html.elven-russian-layout body:has(.home-quick-categories) .hero .hero-lead{
     display:block!important;
     width:100%!important;
