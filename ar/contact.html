@@ -100,8 +100,8 @@ button{cursor:pointer}
 .catalog-cta strong{font-size:13px;font-weight:900;color:#102922;white-space:nowrap}
 .catalog-cta small{font-size:11px;color:#5d6763;display:block}
 .catalog-cta .open-catalog{flex:none;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#142a20;border:0}
-.site-foot{padding:17px 25px;background:#002d24;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:11px}
-.site-foot a:hover{color:var(--gold)}
+
+
 .modal-backdrop{position:fixed;inset:0;display:none;z-index:30;align-items:center;justify-content:center;background:rgba(0,22,19,.77);padding:20px;backdrop-filter:blur(7px)}
 .modal-backdrop[aria-hidden="false"]{display:flex}
 .dialog{position:relative;background:#fff;color:#0b2c21;padding:30px;max-width:430px;width:100%;border-radius:20px;box-shadow:0 20px 70px #001a14}
@@ -184,7 +184,7 @@ button{cursor:pointer}
   .value .v-icon{width:44px;height:44px}
   .value .v-icon svg{width:23px}
   .catalog-cta{max-width:none}
-  .site-foot{flex-direction:column;gap:7px;text-align:center}
+
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -222,7 +222,7 @@ body{background:#f4f6f8}
 .company-photo-tile span{position:relative;z-index:2;display:block;width:100%;padding:14px;color:#fff;font-size:12px;font-weight:800;text-shadow:0 2px 5px #000}
 .values-strip{justify-content:center;min-height:110px}
 .catalog-cta{width:min(100%,600px);max-width:600px;min-width:0}
-.site-foot{background:#04251b}
+
 @media(max-width:1390px){.intro-panel{left:auto;right:3.1%}.form-card{left:42%}}
 @media(max-width:1080px){.intro-panel{left:auto;right:2%}.form-card{left:42%}.masthead .wordmark{min-width:195px}.map-tile,.company-photo-tile{grid-column:span 2}}
 @media(max-width:850px){
@@ -832,22 +832,22 @@ body{background:#f4f6f8}
 #contactInfo .info-tile.hot .contact-landline-link svg{width:18px;height:18px;display:block}
 #contactInfo .info-tile.hot .contact-landline-link:is(:hover,:focus-visible){background:#f0fff4;color:#056b3b}
 #contactInfo .info-tile.hot .contact-landline-link:focus-visible{outline:2px solid #e0bd73;outline-offset:2px}
-.site-foot.contact-page-expanded-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:26px 18px;text-align:center}
-.site-foot .contact-footer-direct{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;direction:rtl}
-.site-foot .contact-footer-direct a{font-size:14px;font-weight:850;direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:inherit;text-decoration:none}
-.site-foot .contact-footer-direct span{font-size:11px;opacity:.75}
-.site-foot .footer-social-links{display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl}
-.site-foot .footer-social-link{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(201,163,90,.5);border-radius:12px;background:rgba(201,163,90,.08);color:#0a5c46;text-decoration:none}
-.site-foot .footer-social-link svg{display:block;width:21px;height:21px}
-.site-foot a.footer-social-link:is(:hover,:focus-visible){background:#0a5c46;color:#fff}
-.site-foot .footer-social-link--pending{opacity:.45;cursor:default}
-.site-foot .contact-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;width:100%;padding-top:15px;border-top:1px solid rgba(10,92,70,.12)}
+
+
+
+
+
+
+
+
+
+
 @media(max-width:600px){
   #contactInfo .info-grid > .info-tile.hot{min-height:224px}
   #contactInfo .catalog-cta.catalog-cta--top{min-height:224px}
   #contactInfo .info-tile.hot .contact-phone-list{gap:5px}
   #contactInfo .info-tile.hot .contact-landline-link{width:30px;height:30px;flex-basis:30px;min-width:30px}
-  .site-foot .contact-footer-bottom{justify-content:center}
+
 }
 
 /* ELVEN CONTACT ICON REFINEMENT — CLEAN INLINE BUTTONS 2026-11-01 */
@@ -870,15 +870,12 @@ body{background:#f4f6f8}
 #contactInfo .info-tile.hot .contact-landline-link:is(:hover,:focus-visible){
   color:#056b3b;background:#f0fff4;border-color:#ffffff;transform:none;
 }
-.site-foot.contact-page-expanded-footer .footer-social-links{
-  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;
-  width:100%;max-width:270px;margin:0 auto;gap:8px;
-}
-.site-foot .footer-social-caption{flex-basis:100%;font-size:11px;font-weight:750;color:#547d69}
-.site-foot .footer-social-link{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;min-width:36px;min-height:36px;max-height:36px;border-radius:10px;border-color:rgba(10,92,70,.25);background:#eaf2ea;color:#0a5c46}
-.site-foot .footer-social-link svg{display:block;width:18px;height:18px;fill:none}
-.site-foot .footer-social-link .social-brand-fill{fill:currentColor;stroke:none}
-.site-foot .footer-social-link--pending{opacity:.65}
+
+
+
+
+
+
 @media(max-width:600px){
   #contactInfo .info-tile.hot .contact-phone-row{gap:6px}
   #contactInfo .info-tile.hot .contact-whatsapp-link,
@@ -889,27 +886,7 @@ body{background:#f4f6f8}
   #contactInfo .info-tile.hot .contact-phone-number{font-size:9px}
 }
 
-/* ELVEN APPROVED WHITE SOCIAL CIRCLES — SITEWIDE 2026-11-01 */
-.site-foot.contact-page-expanded-footer .footer-social-links{
-  display:flex;flex-direction:row;align-items:center;justify-content:center;
-  flex-wrap:wrap;gap:8px;
-}
-.site-foot.contact-page-expanded-footer .footer-social-link{
-  display:inline-flex;align-items:center;justify-content:center;
-  flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;
-  padding:0;margin:0;border:1px solid #fff;border-radius:50%;
-  background:#fff;color:#087f48;box-shadow:none;line-height:1;
-}
-.site-foot.contact-page-expanded-footer .footer-social-link svg{width:19px;height:19px;fill:none;stroke:currentColor}
-.site-foot.contact-page-expanded-footer .footer-social-link .social-brand-fill{fill:currentColor;stroke:none}
-.site-foot.contact-page-expanded-footer a.footer-social-link:is(:hover,:focus-visible){background:#f0fff4;border-color:#fff;color:#056b3b}
-.site-foot.contact-page-expanded-footer .footer-social-link--pending{opacity:.68}
 </style>
-<link rel="stylesheet" href="../assets/elven-mobile-reference-footer.css?v=20261109-unified-footer-v5">
-<style id="elven-mobile-world-icons-off">@media(max-width:768px){footer .elven-mobile-reference-world>:not(span),footer .elven-mobile-reference-world::before,footer .elven-mobile-reference-world::after{display:none!important;content:none!important}footer .elven-mobile-reference-world{gap:0!important}}</style>
-
-
-
 <style id="elven-exact-home-header-css">
 .header{position:fixed;top:0;left:0;right:0;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,4vw,58px);background:transparent;z-index:1000;transition:background .35s ease,box-shadow .35s ease,height .3s ease}
 .header.is-scrolled{background:rgba(252,251,247,.92);backdrop-filter:saturate(140%) blur(14px);box-shadow:0 8px 34px rgba(10,58,44,.09);height:76px}
@@ -1266,7 +1243,6 @@ body{background:#f4f6f8}
  .nav .language-picker.language-in-mobile-menu .language-status{margin-right:auto!important;font-size:10px!important}
 }
 </style>
-<link rel="stylesheet" href="../assets/elven-desktop-footer.css?v=20261109-desktop-footer-v1">
 <script defer src="../assets/elven-desktop-footer.js?v=20261110-home-nav-v2"></script>
 <link rel="stylesheet" href="../assets/elven-sticky-header.css?v=20261109-mobile-fixed-v2">
 <link rel="stylesheet" href="../assets/elven-mobile-navigation.css?v=20261109-home-drawer-v3">
@@ -1452,9 +1428,6 @@ body{background:#f4f6f8}
   });
 })();
 </script>
-<script defer src="../assets/elven-mobile-reference-footer.js?v=20261110-site-nav-v1"></script>
-
-
 <script id="elven-language-picker-shared-script">
 document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll(".language-picker").forEach(picker=>{
