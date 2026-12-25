@@ -13,3 +13,35 @@ padding:126px clamp(20px,4vw,68px) 0;font-size:12px;font-weight:650;color:#77877
 .departments-standalone .elven-departments{padding-top:27px}}
 @media(min-width:769px) and (max-width:1180px){.departments-standalone #siteHeader .nav{gap:clamp(8px,1.4vw,18px)}
 .departments-standalone #siteHeader .nav a{font-size:clamp(11px,1.12vw,13px)}}
+
+/* Desktop department cards: restrained sector-colored halo.
+   Scoped to this page so the homepage and all product/detail layouts remain unchanged. */
+@media (min-width:701px) {
+  .departments-standalone .elven-dept-card {
+    border-color: rgba(141,172,149,.28);
+    box-shadow:
+      0 12px 30px rgba(21,58,43,.065),
+      0 0 0 1px var(--card-outline, rgba(141,172,149,.16)),
+      0 0 20px 1px var(--card-glow, rgba(10,101,77,.09));
+  }
+  .departments-standalone .elven-dept-card--food {
+    --card-outline: rgba(10,101,77,.22);
+    --card-glow: rgba(10,101,77,.12);
+  }
+  .departments-standalone .elven-dept-card--steel {
+    --card-outline: rgba(39,81,109,.24);
+    --card-glow: rgba(39,81,109,.13);
+  }
+  .departments-standalone .elven-dept-card--petro {
+    --card-outline: rgba(174,130,68,.25);
+    --card-glow: rgba(201,163,90,.15);
+  }
+  .departments-standalone .elven-dept-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--card-outline);
+    box-shadow:
+      0 22px 42px rgba(18,53,39,.12),
+      0 0 0 1px var(--card-outline),
+      0 0 27px 4px var(--card-glow);
+  }
+}
