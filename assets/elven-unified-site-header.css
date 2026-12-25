@@ -1,147 +1,60 @@
-/* ELVEN shared desktop header alignment.
-   Mirrors the homepage header distribution without changing page-specific colors
-   or the mobile navigation / product-detail header variants. */
+/* ELVEN — one consistent desktop navigation system for shared site pages.
+   Mobile drawers and individual product-detail pages keep their existing styles. */
+
 @media (min-width: 769px) {
+  /* Main shared header used by home, departments, about and contact pages. */
   header#siteHeader.header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    box-sizing: border-box !important;
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: space-between !important;
     flex-wrap: nowrap !important;
-    gap: clamp(12px, 1.4vw, 24px) !important;
-    padding-inline: clamp(18px, 2.6vw, 42px) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+    gap: clamp(14px, 2vw, 28px) !important;
+    padding-inline: clamp(22px, 3.2vw, 48px) !important;
+    overflow: visible !important;
+    z-index: 1200 !important;
   }
-  header#siteHeader.header > .brand {
-    flex: 0 0 auto !important;
-    min-width: max-content !important;
-  }
-  header#siteHeader.header > .nav {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: clamp(12px, 1.55vw, 24px) !important;
-    white-space: nowrap !important;
-  }
-  header#siteHeader.header > .nav > a {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    font-size: clamp(12px, 1.05vw, 14px) !important;
-    padding: 8px 1px !important;
-    line-height: 1.5 !important;
-  }
-  header#siteHeader.header > .header-actions {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    margin: 0 !important;
-    gap: 0 !important;
-  }
-  header#siteHeader.header .language-picker,
-  header#siteHeader.header .cta-quote {
-    flex-shrink: 0 !important;
-  }
-  header#siteHeader.header > .mobile-toggle {
-    display: none !important;
-  }
-}
-@media (min-width: 769px) and (max-width: 1050px) {
-  header#siteHeader.header {
-    padding-inline: 14px !important;
-    gap: 10px !important;
-  }
-  header#siteHeader.header > .brand { gap: 8px !important; }
-  header#siteHeader.header .brand-mark {
-    width: 36px !important;
-    height: 36px !important;
-  }
-  header#siteHeader.header .brand-text strong { font-size: 14px !important; }
-  header#siteHeader.header .brand-text small {
-    font-size: 6px !important;
-    letter-spacing: 1.3px !important;
-  }
-  header#siteHeader.header > .nav { gap: 10px !important; }
-  header#siteHeader.header > .nav > a { font-size: 11.5px !important; }
-  header#siteHeader.header .cta-quote {
-    padding: 8px 10px !important;
-    font-size: 10.5px !important;
-  }
-  header#siteHeader.header .cta-quote svg {
-    width: 12px !important;
-    height: 12px !important;
-  }
-}
-/* The Departments header sits over a light page background. */
-body.departments-standalone header#siteHeader.header {
-  background: rgba(252, 251, 247, .97) !important;
-  border-bottom: 1px solid rgba(10, 92, 70, .10) !important;
-  box-shadow: 0 8px 30px rgba(10, 58, 44, .08) !important;
-  -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
-  backdrop-filter: saturate(140%) blur(14px) !important;
-}
-body.departments-standalone header#siteHeader.header .brand-text strong {
-  color: #0a3a2c !important;
-}
-body.departments-standalone header#siteHeader.header .brand-text small {
-  color: #6b7c75 !important;
-}
-body.departments-standalone header#siteHeader.header > .nav > a {
-  color: #31433f !important;
-}
-body.departments-standalone header#siteHeader.header > .nav > a:hover,
-body.departments-standalone header#siteHeader.header > .nav > a.active,
-body.departments-standalone header#siteHeader.header > .nav > a[aria-current="page"] {
-  color: #0a5c46 !important;
-}
-body.departments-standalone header#siteHeader.header > .nav > a::after {
-  background: #0a5c46 !important;
-}
 
-
-/* ELVEN FINAL HEADER GRID ALIGNMENT — one centered main menu on all non-detail pages. */
-/* No second desktop navigation is needed: the page has one shared primary nav.
-   Place logo, main links and language/actions in three balanced columns. */
-@media (min-width: 769px) {
-  header#siteHeader.header {
-    display: grid !important;
-    grid-template-columns: minmax(170px, 1fr) auto minmax(125px, 1fr) !important;
-    align-items: center !important;
-    justify-content: stretch !important;
-    column-gap: clamp(12px, 1.8vw, 28px) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
   header#siteHeader.header > .brand {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    justify-self: start !important;
-    min-width: max-content !important;
-    margin: 0 !important;
-  }
-  header#siteHeader.header > nav#primaryNav.nav {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    justify-self: center !important;
-    display: flex !important;
     position: relative !important;
-    inset: auto !important;
-    width: max-content !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    min-width: 0 !important;
-    flex: none !important;
+    z-index: 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+  }
+
+  header#siteHeader.header > nav#primaryNav.nav {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
+    flex: 0 1 auto !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: clamp(18px, 2vw, 32px) !important;
+    width: max-content !important;
+    max-width: calc(100vw - 430px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: clamp(16px, 1.8vw, 28px) !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
-    transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -151,184 +64,219 @@ body.departments-standalone header#siteHeader.header > .nav > a::after {
     box-shadow: none !important;
     white-space: nowrap !important;
   }
+
   header#siteHeader.header > nav#primaryNav.nav > a {
-    flex: 0 0 auto !important;
     display: inline-flex !important;
     align-items: center !important;
+    flex: 0 0 auto !important;
     width: auto !important;
     min-height: 0 !important;
-    padding: 10px 2px !important;
     margin: 0 !important;
-    font-size: clamp(14px, 1.1vw, 16px) !important;
-    line-height: 1.5 !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    background: transparent !important;
+    padding: 9px 2px !important;
     border: 0 !important;
     border-radius: 0 !important;
+    background: transparent !important;
     box-shadow: none !important;
+    color: #31433f !important;
+    font-size: clamp(13px, 1.02vw, 15px) !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    white-space: nowrap !important;
   }
+
+  header#siteHeader.header > nav#primaryNav.nav > a:hover,
+  header#siteHeader.header > nav#primaryNav.nav > a.active,
+  header#siteHeader.header > nav#primaryNav.nav > a[aria-current="page"] {
+    color: #0a5c46 !important;
+  }
+
+  header#siteHeader.header > nav#primaryNav.nav > a.active,
+  header#siteHeader.header > nav#primaryNav.nav > a[aria-current="page"] {
+    font-weight: 800 !important;
+  }
+
+  header#siteHeader.header > nav#primaryNav.nav > a::after {
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    height: 2px !important;
+    background: #0a5c46 !important;
+  }
+
   header#siteHeader.header > .header-actions {
-    grid-column: 3 !important;
-    grid-row: 1 !important;
-    justify-self: end !important;
+    position: relative !important;
+    z-index: 3 !important;
     display: flex !important;
-    flex: none !important;
+    flex: 0 0 auto !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    width: max-content !important;
-    min-width: 0 !important;
+    width: auto !important;
+    min-width: max-content !important;
     margin: 0 !important;
     gap: 0 !important;
   }
+
   header#siteHeader.header > .mobile-menu-backdrop,
   header#siteHeader.header > .mobile-toggle {
     display: none !important;
   }
-}
 
-/* The four general product-category overview pages use the same menu grid.
-   Product detail/card pages are intentionally not targeted. */
-@media (min-width: 851px) {
+  /* About uses the same fixed 76px shell as Contact, including before scroll. */
+  body.mh-about-page header#siteHeader.header,
+  body.mh-about-page header#siteHeader.header.is-scrolled {
+    height: 76px !important;
+    min-height: 76px !important;
+    background: rgba(252, 251, 247, .97) !important;
+    border-bottom: 1px solid #e2e9e4 !important;
+    box-shadow: 0 6px 24px rgba(8, 57, 41, .08) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
+  }
+
+  /* Departments sits on a pale background: keep the complete header readable. */
+  body.departments-standalone header#siteHeader.header,
+  body.departments-standalone header#siteHeader.header.is-scrolled {
+    height: 76px !important;
+    min-height: 76px !important;
+    background: rgba(252, 251, 247, .98) !important;
+    border-bottom: 1px solid rgba(10, 92, 70, .12) !important;
+    box-shadow: 0 8px 26px rgba(10, 58, 44, .08) !important;
+    -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
+    backdrop-filter: saturate(140%) blur(14px) !important;
+  }
+
+  body.departments-standalone header#siteHeader.header .brand-text strong {
+    color: #0a3a2c !important;
+  }
+
+  body.departments-standalone header#siteHeader.header .brand-text small {
+    color: #6b7c75 !important;
+  }
+
+  body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a {
+    color: #31433f !important;
+  }
+
+  body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a:hover,
+  body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a.active,
+  body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a[aria-current="page"] {
+    color: #0a5c46 !important;
+  }
+
+  body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a::after {
+    background: #0a5c46 !important;
+  }
+
+  /* Product overview pages use the same centered navigation, not the
+     separate product-detail header used on individual product cards. */
   header.site-header {
-    display: grid !important;
-    grid-template-columns: minmax(190px, 1fr) auto minmax(125px, 1fr) !important;
-    align-items: center !important;
-    justify-content: stretch !important;
-    column-gap: clamp(18px, 2vw, 32px) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  header.site-header > .site-logo {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    justify-self: start !important;
-    min-width: max-content !important;
-    margin: 0 !important;
-  }
-  header.site-header > nav#siteNav.main-nav {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    justify-self: center !important;
-    display: flex !important;
     position: relative !important;
-    inset: auto !important;
-    width: max-content !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    min-width: 0 !important;
-    flex: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(14px, 2vw, 28px) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  header.site-header > .site-logo {
+    position: relative !important;
+    z-index: 3 !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+  }
+
+  header.site-header > nav#siteNav.main-nav {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: clamp(18px, 2vw, 32px) !important;
+    width: max-content !important;
+    max-width: calc(100vw - 430px) !important;
+    min-width: 0 !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+    gap: clamp(16px, 1.8vw, 28px) !important;
+    overflow: visible !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     white-space: nowrap !important;
   }
+
   header.site-header > nav#siteNav.main-nav > a {
-    flex: 0 0 auto !important;
     display: inline-flex !important;
     align-items: center !important;
+    flex: 0 0 auto !important;
     width: auto !important;
     min-height: 0 !important;
-    padding: 10px 2px !important;
     margin: 0 !important;
-    font-size: clamp(14px, 1.05vw, 16px) !important;
+    padding: 9px 2px !important;
+    font-size: clamp(13px, 1.02vw, 15px) !important;
     line-height: 1.5 !important;
-    font-weight: 800 !important;
     white-space: nowrap !important;
   }
+
   header.site-header > .header-actions {
-    grid-column: 3 !important;
-    grid-row: 1 !important;
-    justify-self: end !important;
+    position: relative !important;
+    z-index: 3 !important;
+    flex: 0 0 auto !important;
     display: flex !important;
-    flex: none !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    width: max-content !important;
-    min-width: 0 !important;
     margin: 0 !important;
   }
+
   header.site-header > .menu-toggle,
   header.site-header > .mobile-toggle {
     display: none !important;
   }
 }
 
-/* Compact but readable spacing at laptop widths. */
+/* Laptop widths: keep all five links visible without pushing the logo or
+   language selector off the header. */
 @media (min-width: 769px) and (max-width: 1050px) {
-  header#siteHeader.header {
-    grid-template-columns: minmax(145px, 1fr) auto minmax(112px, 1fr) !important;
-    column-gap: 8px !important;
+  header#siteHeader.header,
+  header.site-header {
+    gap: 8px !important;
     padding-inline: 14px !important;
   }
-  header#siteHeader.header > nav#primaryNav.nav {
-    gap: clamp(10px, 1.25vw, 16px) !important;
+
+  header#siteHeader.header > nav#primaryNav.nav,
+  header.site-header > nav#siteNav.main-nav {
+    max-width: calc(100vw - 340px) !important;
+    gap: clamp(9px, 1.25vw, 15px) !important;
   }
-  header#siteHeader.header > nav#primaryNav.nav > a {
-    font-size: clamp(12.5px, 1.25vw, 14px) !important;
+
+  header#siteHeader.header > nav#primaryNav.nav > a,
+  header.site-header > nav#siteNav.main-nav > a {
+    font-size: clamp(12px, 1.18vw, 13.5px) !important;
   }
-  header#siteHeader.header .brand {
+
+  header#siteHeader.header > .brand {
     gap: 8px !important;
   }
+
   header#siteHeader.header .brand-mark {
     width: 38px !important;
     height: 38px !important;
   }
+
   header#siteHeader.header .brand-text strong {
     font-size: 15px !important;
   }
+
   header#siteHeader.header .brand-text small {
     font-size: 6px !important;
     letter-spacing: 1.2px !important;
   }
-  header.site-header {
-    grid-template-columns: minmax(150px, 1fr) auto minmax(110px, 1fr) !important;
-    column-gap: 8px !important;
-    padding-inline: 14px !important;
-  }
-  header.site-header > nav#siteNav.main-nav {
-    gap: clamp(10px, 1.25vw, 16px) !important;
-  }
-  header.site-header > nav#siteNav.main-nav > a {
-    font-size: clamp(12.5px, 1.25vw, 14px) !important;
-  }
 }
-
-/* Departments has a white page background, unlike the dark hero on the home page. */
-body.departments-standalone header#siteHeader.header {
-  background: rgba(252, 251, 247, .97) !important;
-  border-bottom: 1px solid rgba(10, 92, 70, .10) !important;
-  box-shadow: 0 8px 30px rgba(10, 58, 44, .08) !important;
-  -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
-  backdrop-filter: saturate(140%) blur(14px) !important;
-}
-body.departments-standalone header#siteHeader.header .brand-text strong {
-  color: #0a3a2c !important;
-}
-body.departments-standalone header#siteHeader.header .brand-text small {
-  color: #6b7c75 !important;
-}
-body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a {
-  color: #31433f !important;
-}
-body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a:hover,
-body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a.active,
-body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a[aria-current="page"] {
-  color: #0a5c46 !important;
-}
-body.departments-standalone header#siteHeader.header > nav#primaryNav.nav > a::after {
-  background: #0a5c46 !important;
-}
-
-/* The breadcrumb trail on Departments is not a second menu; preserve it as a path label. */
