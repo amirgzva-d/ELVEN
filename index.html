@@ -2922,12 +2922,11 @@ img{max-width:100%;display:block}
   </a>
 
   <nav class="nav" id="primaryNav" aria-label="منوی اصلی">
-    <a class="active" href="https://www.mohajer-foodstuff.com/#home" data-nav-target="home">خانه</a>
+    <a class="active" href="https://www.mohajer-foodstuff.com/#home" data-nav-target="home" aria-current="page">خانه</a>
     <a href="https://www.mohajer-foodstuff.com/#products" data-nav-target="products">محصولات</a>
-    <a href="departments.html">دپارتمان‌ها</a>
-    
+    <a href="departments.html" data-nav-target="departments">دپارتمان‌ها</a>
     <a href="about.html" data-nav-target="about">درباره ما</a>
-    <a href="contact.html" data-nav-target="contact">تماس</a>
+    <a href="contact.html" data-nav-target="contact">تماس با ما</a>
   </nav>
   <button class="mobile-menu-backdrop" type="button" aria-label="بستن منو" tabindex="-1"></button>
 
@@ -2952,7 +2951,7 @@ img{max-width:100%;display:block}
     </div>
   </div>
 
-  <button class="mobile-toggle" aria-label="منو" data-menu>
+  <button type="button" class="mobile-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primaryNav" data-menu>
     <span></span>
   </button>
 </header>
