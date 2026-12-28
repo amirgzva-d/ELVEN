@@ -2,6 +2,11 @@
 (function(){
 'use strict';
 function init(){
+  /* Product-page footer theme: use the navy product palette everywhere,
+     while leaving the dedicated yeast page and non-product pages untouched. */
+  if(/(?:^|\/)(?!yeast-product\.html$)[a-z0-9-]*product\.html$/i.test(window.location.pathname)){
+    document.documentElement.classList.add('elven-product-footer-blue');
+  }
   var header=document.querySelector('#siteHeader, .site-header');
   var nav=document.getElementById('siteNav')||document.getElementById('primaryNav');
   var toggle=document.getElementById('menuToggle')||(header&&header.querySelector('[data-menu]'));
