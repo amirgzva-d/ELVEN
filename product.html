@@ -1113,6 +1113,7 @@ if(query==='Beverages & Juices'){
   }
 }
 if(query==='Glucose'||query==='Corn & Wheat Starch')document.body.classList.add('glucose-starch-view');
+if(query==='Canned Foods')document.body.classList.add('canned-foods-view');
 const setText=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
 document.title=cfg.title+' | بازرگانی مهاجر';
 document.querySelector('meta[name="description"]')?.setAttribute('content','معرفی و استعلام '+cfg.title+' | بازرگانی مهاجر');
@@ -1380,6 +1381,19 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media (max-width:850px){
   body.glucose-starch-view .hero{
     background-image:url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798476789/%DA%AF%D8%A8%D9%88%DA%AF%D8%B2_rcyqlj_xcufwa.webp") !important;
+    background-position:center center !important;
+    background-size:cover !important;
+    background-repeat:no-repeat !important;
+  }
+}
+</style>
+
+
+<style id="canned-foods-mobile-hero-background">
+/* Update only the first-screen background of the Canned Foods page on mobile. */
+@media (max-width:850px){
+  body.canned-foods-view .hero{
+    background-image:url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798476788/%D8%B6%D8%B6%D8%B6_xvao6l_ustq8c.webp") !important;
     background-position:center center !important;
     background-size:cover !important;
     background-repeat:no-repeat !important;
