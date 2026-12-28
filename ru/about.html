@@ -2060,6 +2060,86 @@ body.mh-about-page{background:#f3f7f3}
 <link rel="stylesheet" href="../assets/elven-sticky-header.css?v=20261109-mobile-fixed-v2">
 <link rel="stylesheet" href="../assets/elven-mobile-navigation.css?v=20261109-home-drawer-v3">
   <link rel="stylesheet" href="../assets/elven-unified-site-header.css?v=20261225-header-height-departments-v3">
+<style id="mh-about-mobile-founder-card-ltr-order">
+/* English and Russian mobile: identity grouped left, portrait right, biography below. */
+@media (max-width:780px) {
+  html[lang="en"] body.mh-about-page .mh-story-person,
+  html[lang="ru"] body.mh-about-page .mh-story-person {
+    direction:ltr!important;
+    grid-template-columns:minmax(0,1fr) minmax(104px,34%)!important;
+    grid-template-areas:
+      "heading portrait"
+      "bio bio"!important;
+    column-gap:15px!important;
+    row-gap:14px!important;
+    align-items:center!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-portrait,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-portrait {
+    grid-area:portrait!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-content,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-content {
+    display:contents!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-heading,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-heading {
+    grid-area:heading!important;
+    min-width:0!important;
+    width:100%!important;
+    align-self:center!important;
+    direction:ltr!important;
+    text-align:left!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-badge,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-badge {
+    display:inline-flex!important;
+    max-width:100%!important;
+    direction:ltr!important;
+    text-align:left!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person h4,
+  html[lang="ru"] body.mh-about-page .mh-story-person h4 {
+    direction:ltr!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-role,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-role {
+    display:block!important;
+    direction:ltr!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person p,
+  html[lang="ru"] body.mh-about-page .mh-story-person p {
+    grid-area:bio!important;
+    width:100%!important;
+    min-width:0!important;
+    direction:ltr!important;
+    text-align:left!important;
+    margin:0!important;
+    font-size:12.5px!important;
+    line-height:2.05!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media (max-width:390px) {
+  html[lang="en"] body.mh-about-page .mh-story-person,
+  html[lang="ru"] body.mh-about-page .mh-story-person {
+    grid-template-columns:minmax(0,1fr) minmax(96px,34%)!important;
+    column-gap:11px!important;
+    row-gap:11px!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person p,
+  html[lang="ru"] body.mh-about-page .mh-story-person p {
+    font-size:11.5px!important;
+    line-height:1.95!important;
+  }
+}
+</style>
 </head>
 <body class="mh-about-page">
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -2445,86 +2525,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 <script defer src="../assets/elven-language-switch.js?v=20261111-home-nav-canonical-v2"></script>
-<style id="mh-about-mobile-founder-card-ltr-order">
-/* English and Russian mobile: identity grouped left, portrait right, biography below. */
-@media (max-width:780px) {
-  html[lang="en"] body.mh-about-page .mh-story-person,
-  html[lang="ru"] body.mh-about-page .mh-story-person {
-    direction:ltr!important;
-    grid-template-columns:minmax(0,1fr) minmax(104px,34%)!important;
-    grid-template-areas:
-      "heading portrait"
-      "bio bio"!important;
-    column-gap:15px!important;
-    row-gap:14px!important;
-    align-items:center!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-portrait,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-portrait {
-    grid-area:portrait!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-content,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-content {
-    display:contents!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-heading,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-heading {
-    grid-area:heading!important;
-    min-width:0!important;
-    width:100%!important;
-    align-self:center!important;
-    direction:ltr!important;
-    text-align:left!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-badge,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-badge {
-    display:inline-flex!important;
-    max-width:100%!important;
-    direction:ltr!important;
-    text-align:left!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person h4,
-  html[lang="ru"] body.mh-about-page .mh-story-person h4 {
-    direction:ltr!important;
-    text-align:left!important;
-    overflow-wrap:anywhere!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-role,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-role {
-    display:block!important;
-    direction:ltr!important;
-    text-align:left!important;
-    overflow-wrap:anywhere!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person p,
-  html[lang="ru"] body.mh-about-page .mh-story-person p {
-    grid-area:bio!important;
-    width:100%!important;
-    min-width:0!important;
-    direction:ltr!important;
-    text-align:left!important;
-    margin:0!important;
-    font-size:12.5px!important;
-    line-height:2.05!important;
-    overflow-wrap:anywhere!important;
-  }
-}
-@media (max-width:390px) {
-  html[lang="en"] body.mh-about-page .mh-story-person,
-  html[lang="ru"] body.mh-about-page .mh-story-person {
-    grid-template-columns:minmax(0,1fr) minmax(96px,34%)!important;
-    column-gap:11px!important;
-    row-gap:11px!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person p,
-  html[lang="ru"] body.mh-about-page .mh-story-person p {
-    font-size:11.5px!important;
-    line-height:1.95!important;
-  }
-}
-</style>
+
 
 </body>
 </html>
