@@ -1286,42 +1286,85 @@ body{background:#f4f6f8}
 <link rel="stylesheet" href="../assets/elven-en.css?v=20261111-ltr-nav-filter-v5">
   <link rel="stylesheet" href="../assets/elven-unified-site-header.css?v=20261225-header-height-departments-v3">
 <style id="contact-hero-background-unified-20261228">
-/* Shared hero image: retain the Persian/Arabic framing and mirror it for LTR languages. */
+/* Full-bleed contact hero background. The image fills the entire hero viewport. */
+.hero-shell {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  background: #00271f !important;
+}
 .hero-shell > .port-art {
-  background-image: linear-gradient(270deg,#013529 0%,rgba(1,53,41,.73) 28%,rgba(0,37,29,.45) 70%,rgba(0,32,26,.75) 100%),url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
-  background-repeat: no-repeat,no-repeat !important;
-  background-position: center,center center !important;
-  background-size: cover,cover !important;
-}
-
-/* English and Russian: move the photo to the right and reverse the fade toward the content. */
-html.elven-english-layout .hero-shell > .port-art,
-html.elven-russian-layout .hero-shell > .port-art,
-html[lang="en"] .hero-shell > .port-art,
-html[lang="ru"] .hero-shell > .port-art {
-  left: auto !important;
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
   right: 0 !important;
-  width: min(55%,850px) !important;
-  opacity: .83 !important;
-  filter: saturate(.83) !important;
-  background-image: linear-gradient(90deg,#013529 0%,rgba(1,53,41,.73) 28%,rgba(0,37,29,.45) 70%,rgba(0,32,26,.75) 100%),url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
-  background-position: center,right center !important;
-  background-size: cover,cover !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  z-index: 1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+.hero-shell > .port-art::after {
+  background:
+    linear-gradient(90deg,rgba(0,24,19,.48) 0%,rgba(0,24,19,.30) 50%,rgba(0,24,19,.48) 100%),
+    linear-gradient(0deg,rgba(0,20,16,.34),transparent 38%,rgba(0,20,16,.15)) !important;
+}
+.hero-shell .hero-content {
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+}
+.hero-shell .masthead {
+  z-index: 6 !important;
 }
 
-/* On phones, use the same full-width background treatment in both text directions. */
-@media (max-width:850px) {
-  html.elven-english-layout .hero-shell > .port-art,
-  html.elven-russian-layout .hero-shell > .port-art,
-  html[lang="en"] .hero-shell > .port-art,
-  html[lang="ru"] .hero-shell > .port-art {
-    top: 70px !important;
+/* Persian and Arabic use the dedicated RTL background. */
+html[lang="fa"] .hero-shell > .port-art,
+html[lang="ar"] .hero-shell > .port-art {
+  background-image: url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469339/8f016b82-8d0a-4e0f-9054-3bda8044996d_nfzvqh_zh6au9.webp") !important;
+}
+
+/* English and Russian use their dedicated LTR background. */
+html[lang="en"] .hero-shell > .port-art,
+html[lang="ru"] .hero-shell > .port-art,
+html.elven-english-layout .hero-shell > .port-art,
+html.elven-russian-layout .hero-shell > .port-art {
+  background-image: url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
+}
+
+/* Keep the full-bleed background on mobile too; only the content stacks. */
+@media (max-width: 850px) {
+  .hero-shell {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+  }
+  .hero-shell > .port-art {
+    inset: 0 !important;
+    top: 0 !important;
     right: 0 !important;
+    bottom: 0 !important;
     left: 0 !important;
     width: 100% !important;
-    opacity: .3 !important;
-    background-position: center,center center !important;
-    background-size: cover,cover !important;
+    height: 100% !important;
+    opacity: 1 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+  .hero-shell .hero-content {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    z-index: 2 !important;
+  }
+  .hero-shell::after {
+    z-index: 1 !important;
+    pointer-events: none !important;
   }
 }
 </style>
