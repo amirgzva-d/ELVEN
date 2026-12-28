@@ -1497,3 +1497,13 @@
   }
 }
 
+/* Product pages (all languages except yeast): keep the entire footer navy blue
+   on desktop and mobile. The shared mobile reference footer is green by default. */
+html.elven-product-footer-blue footer.site-footer{
+  background:linear-gradient(155deg,#102e60 0%,#0a2349 62%,#102e60 100%)!important;
+}
+@media screen and (max-width:768px){
+  html.elven-product-footer-blue footer.site-footer.has-elven-mobile-reference-footer{
+    background:linear-gradient(155deg,#102e60 0%,#0a2349 62%,#102e60 100%)!important;
+  }
+}
