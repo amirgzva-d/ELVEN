@@ -554,3 +554,30 @@
     visibility: hidden !important;
   }
 }
+
+/* Product pages use the navy footer palette: replace the legacy green social-icon
+   strokes/fills with deep blue. Keep white icon buttons and all layout unchanged. */
+@media (min-width: 901px) {
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social-link,
+  html.elven-product-footer-blue footer.site-footer .footer-social-links .footer-social-link {
+    color: #102e60 !important;
+    border-color: rgba(16,46,96,.24) !important;
+    background: #fff !important;
+  }
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social-link svg,
+  html.elven-product-footer-blue footer.site-footer .footer-social-links .footer-social-link svg {
+    color: #102e60 !important;
+    stroke: #102e60 !important;
+  }
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social-link .desktop-footer-dot,
+  html.elven-product-footer-blue footer.site-footer .footer-social-links .footer-social-link .social-brand-fill {
+    fill: #102e60 !important;
+    stroke: none !important;
+  }
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social-link:hover,
+  html.elven-product-footer-blue footer.site-footer .footer-social-links .footer-social-link:hover {
+    color: #1b4c83 !important;
+    border-color: rgba(27,76,131,.42) !important;
+    background: #f2f6fc !important;
+  }
+}
