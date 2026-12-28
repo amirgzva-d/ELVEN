@@ -2446,7 +2446,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </style>
 <script defer src="../assets/elven-language-switch.js?v=20261111-home-nav-canonical-v2"></script>
 <style id="mh-about-mobile-founder-card-ltr-order">
-/* English and Russian mobile: text identity left, portrait right, biography below. */
+/* English and Russian mobile: identity grouped left, portrait right, biography below. */
 @media (max-width:780px) {
   html[lang="en"] body.mh-about-page .mh-story-person,
   html[lang="ru"] body.mh-about-page .mh-story-person {
@@ -2467,27 +2467,32 @@ document.addEventListener("DOMContentLoaded",()=>{
   html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-content {
     display:contents!important;
   }
-  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-badge,
-  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-badge {
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-heading,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-heading {
     grid-area:heading!important;
-    justify-self:start!important;
+    min-width:0!important;
+    width:100%!important;
     align-self:center!important;
     direction:ltr!important;
     text-align:left!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-badge,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-badge {
+    display:inline-flex!important;
     max-width:100%!important;
+    direction:ltr!important;
+    text-align:left!important;
     white-space:normal!important;
     overflow-wrap:anywhere!important;
   }
   html[lang="en"] body.mh-about-page .mh-story-person h4,
   html[lang="ru"] body.mh-about-page .mh-story-person h4 {
-    grid-area:heading!important;
     direction:ltr!important;
     text-align:left!important;
     overflow-wrap:anywhere!important;
   }
   html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-role,
   html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-role {
-    grid-area:heading!important;
     display:block!important;
     direction:ltr!important;
     text-align:left!important;
@@ -2520,5 +2525,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 }
 </style>
+
 </body>
 </html>
