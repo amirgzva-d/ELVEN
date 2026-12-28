@@ -2536,19 +2536,19 @@ document.addEventListener("DOMContentLoaded",()=>{
 /* Mobile founder cards: explicit physical placement for each language. */
 @media (max-width:780px) {
   html[lang="fa"] body.mh-about-page .mh-story-person,
-  html[lang="ru"] body.mh-about-page .mh-story-person {
-    direction:ltr!important;
-    grid-template-columns:minmax(0,1fr) minmax(100px,34%)!important;
-    grid-template-areas:
-      "heading portrait"
-      "bio bio"!important;
-  }
-  html[lang="en"] body.mh-about-page .mh-story-person,
   html[lang="ar"] body.mh-about-page .mh-story-person {
     direction:ltr!important;
     grid-template-columns:minmax(100px,34%) minmax(0,1fr)!important;
     grid-template-areas:
       "portrait heading"
+      "bio bio"!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person,
+  html[lang="ru"] body.mh-about-page .mh-story-person {
+    direction:ltr!important;
+    grid-template-columns:minmax(0,1fr) minmax(100px,34%)!important;
+    grid-template-areas:
+      "heading portrait"
       "bio bio"!important;
   }
   html[lang="fa"] body.mh-about-page .mh-story-person,
