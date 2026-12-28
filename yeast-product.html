@@ -6270,6 +6270,20 @@
       "nanmaye": "https://res.cloudinary.com/dqhbyqftq/image/upload/v1798476773/28a63969-254e-4c71-9787-d289b3f23ead_ajmx4w_sjiyfz.webp",
       "dezmaye": "https://res.cloudinary.com/dqhbyqftq/image/upload/v1798476783/%D8%AF%D8%B2%D9%85%D8%A7%DB%8C%D9%87._vqgwmx_y2ud01.webp"
     };
+    // Preload and retain all mobile brand artwork so switching brands uses decoded browser-cached images.
+    const yeastMobileArtCache = Object.create(null);
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      Object.entries(yeastMobileArtByBrand).forEach(([brandKey, imageUrl]) => {
+        const cachedImage = new Image();
+        cachedImage.decoding = 'async';
+        cachedImage.fetchPriority = 'low';
+        cachedImage.src = imageUrl;
+        yeastMobileArtCache[brandKey] = cachedImage;
+        if (typeof cachedImage.decode === 'function') {
+          cachedImage.decode().catch(() => {});
+        }
+      });
+    }
     const heroTitleEl = document.getElementById('heroTitle');
     const heroSubtitleEl = document.getElementById('heroSubtitle');
     const analysisTitleEl = document.getElementById('analysisTitle');
@@ -6376,7 +6390,10 @@
       // Keep the mobile artwork and its selector synchronized with the existing brand state.
       if (yeastMobileArt && yeastMobileArtByBrand[brandKey] &&
           yeastMobileArt.getAttribute('src') !== yeastMobileArtByBrand[brandKey]) {
-        yeastMobileArt.setAttribute('src', yeastMobileArtByBrand[brandKey]);
+        const cachedMobileArt = yeastMobileArtCache[brandKey];
+        yeastMobileArt.setAttribute('src', cachedMobileArt && cachedMobileArt.complete && cachedMobileArt.naturalWidth
+          ? cachedMobileArt.currentSrc || cachedMobileArt.src
+          : yeastMobileArtByBrand[brandKey]);
       }
       document.querySelectorAll('[data-yeast-brand]').forEach(choice => {
         const selected = choice.dataset.yeastBrand === brandKey;
