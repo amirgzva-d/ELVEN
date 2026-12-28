@@ -1254,11 +1254,13 @@ body{background:#f4f6f8}
 
 <link rel="stylesheet" href="assets/elven-home-header-reference.css?v=20261225-home-header-v1">
 <style id="contact-ltr-reversed-photo-20261228">
-/* Keep the exact default contact-photo treatment; replace only the image for EN/RU. */
+/* EN/RU: place the same contact photo on the right; preserve its frame and green treatment. */
 html.elven-english-layout body .hero-shell .port-art,
 html.elven-russian-layout body .hero-shell .port-art {
+  left:auto !important;
+  right:0 !important;
   background-image:
-    linear-gradient(270deg,#013529 0%,rgba(1,53,41,.73) 28%,rgba(0,37,29,.45) 70%,rgba(0,32,26,.75) 100%),
+    linear-gradient(90deg,#013529 0%,rgba(1,53,41,.73) 28%,rgba(0,37,29,.45) 70%,rgba(0,32,26,.75) 100%),
     url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
 }
 </style>
