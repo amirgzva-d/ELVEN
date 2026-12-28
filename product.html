@@ -1115,6 +1115,7 @@ if(query==='Beverages & Juices'){
 if(query==='Glucose'||query==='Corn & Wheat Starch')document.body.classList.add('glucose-starch-view');
 if(query==='Canned Foods')document.body.classList.add('canned-foods-view');
 if(query==='Tomato Paste')document.body.classList.add('tomato-paste-view');
+if(query==='Baking Soda')document.body.classList.add('baking-soda-view');
 const setText=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
 document.title=cfg.title+' | بازرگانی مهاجر';
 document.querySelector('meta[name="description"]')?.setAttribute('content','معرفی و استعلام '+cfg.title+' | بازرگانی مهاجر');
@@ -1408,6 +1409,19 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media (max-width:850px){
   body.tomato-paste-view .hero{
     background-image:url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798476784/%D8%B1%D8%A8_htk8um_t36luc.webp") !important;
+    background-position:center center !important;
+    background-size:cover !important;
+    background-repeat:no-repeat !important;
+  }
+}
+</style>
+
+
+<style id="baking-soda-mobile-hero-background">
+/* Update only the first-screen background of the Baking Soda page on mobile. */
+@media (max-width:850px){
+  body.baking-soda-view .hero{
+    background-image:url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798481762/%D8%AC%D9%88%D8%B4_%D8%B4%DB%8C%D8%B1%DB%8C%D9%86_lptpcy_om5gxt.webp") !important;
     background-position:center center !important;
     background-size:cover !important;
     background-repeat:no-repeat !important;
