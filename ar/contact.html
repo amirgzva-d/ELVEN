@@ -1257,11 +1257,15 @@ body{background:#f4f6f8}
 <link rel="stylesheet" href="../assets/elven-preloader.css?v=20261216-wheat-loading">
   <link rel="stylesheet" href="../assets/elven-unified-site-header.css?v=20261225-header-height-departments-v3">
 <style id="contact-hero-background-unified-20261228">
-/* Full-bleed contact hero background. The image fills the entire hero viewport. */
+/* Full-viewport contact hero; show the complete source image without cropping. */
 .hero-shell {
   min-height: 100vh !important;
   min-height: 100svh !important;
-  background: #00271f !important;
+  background: #07110e !important;
+}
+.hero-shell::before {
+  background: none !important;
+  opacity: 0 !important;
 }
 .hero-shell > .port-art {
   position: absolute !important;
@@ -1277,14 +1281,16 @@ body{background:#f4f6f8}
   opacity: 1 !important;
   filter: none !important;
   border-radius: 0 !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  background-size: cover !important;
+  background-color: #07110e !important;
+  background-repeat: no-repeat,no-repeat !important;
+  background-position: center center,center center !important;
+  /* First layer is a subtle neutral shade; second layer shows the entire image. */
+  background-size: 100% 100%,contain !important;
 }
 .hero-shell > .port-art::after {
   background:
-    linear-gradient(90deg,rgba(0,24,19,.48) 0%,rgba(0,24,19,.30) 50%,rgba(0,24,19,.48) 100%),
-    linear-gradient(0deg,rgba(0,20,16,.34),transparent 38%,rgba(0,20,16,.15)) !important;
+    linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.28) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.28),transparent 38%,rgba(0,0,0,.12)) !important;
 }
 .hero-shell .hero-content {
   position: relative !important;
@@ -1296,25 +1302,33 @@ body{background:#f4f6f8}
   z-index: 6 !important;
 }
 
-/* Persian and Arabic use the dedicated RTL background. */
+/* Persian and Arabic background. */
 html[lang="fa"] .hero-shell > .port-art,
 html[lang="ar"] .hero-shell > .port-art {
-  background-image: url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469339/8f016b82-8d0a-4e0f-9054-3bda8044996d_nfzvqh_zh6au9.webp") !important;
+  background-image:
+    linear-gradient(0deg,rgba(0,0,0,.16),rgba(0,0,0,.16)),
+    url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469339/8f016b82-8d0a-4e0f-9054-3bda8044996d_nfzvqh_zh6au9.webp") !important;
 }
 
-/* English and Russian use their dedicated LTR background. */
+/* English and Russian background. */
 html[lang="en"] .hero-shell > .port-art,
 html[lang="ru"] .hero-shell > .port-art,
 html.elven-english-layout .hero-shell > .port-art,
 html.elven-russian-layout .hero-shell > .port-art {
-  background-image: url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
+  background-image:
+    linear-gradient(0deg,rgba(0,0,0,.16),rgba(0,0,0,.16)),
+    url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
 }
 
-/* Keep the full-bleed background on mobile too; only the content stacks. */
+/* Keep complete-image framing on mobile; neutralize the old green mobile overlay. */
 @media (max-width: 850px) {
   .hero-shell {
     min-height: 100vh !important;
     min-height: 100svh !important;
+    background: #07110e !important;
+  }
+  .hero-shell::after {
+    background: linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.3)) !important;
   }
   .hero-shell > .port-art {
     inset: 0 !important;
@@ -1325,17 +1339,13 @@ html.elven-russian-layout .hero-shell > .port-art {
     width: 100% !important;
     height: 100% !important;
     opacity: 1 !important;
-    background-size: cover !important;
-    background-position: center center !important;
+    background-size: 100% 100%,contain !important;
+    background-position: center center,center center !important;
   }
   .hero-shell .hero-content {
     min-height: 100vh !important;
     min-height: 100svh !important;
     z-index: 2 !important;
-  }
-  .hero-shell::after {
-    z-index: 1 !important;
-    pointer-events: none !important;
   }
 }
 </style>
