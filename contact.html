@@ -1264,6 +1264,86 @@ html.elven-russian-layout body .hero-shell .port-art {
     url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
 }
 </style>
+<style id="contact-phone-alignment-english-final">
+/* English contact card: one fixed icon column and one stacked text column. */
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-list,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-list{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:220px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  gap:6px!important;
+}
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row{
+  display:grid!important;
+  grid-template-columns:30px minmax(0,1fr)!important;
+  column-gap:8px!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  direction:ltr!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  margin:0!important;
+}
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-phone-details,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-phone-details{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  gap:1px!important;
+  direction:ltr!important;
+  text-align:left!important;
+  white-space:normal!important;
+}
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-person-name,
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-phone-number,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-person-name,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-phone-number{
+  display:block!important;
+  max-width:100%!important;
+  direction:ltr!important;
+  text-align:left!important;
+  unicode-bidi:isolate!important;
+  white-space:nowrap!important;
+  justify-self:auto!important;
+}
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-whatsapp-link,
+html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-landline-link,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-whatsapp-link,
+html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row .contact-landline-link{
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:start!important;
+  align-self:center!important;
+  flex:none!important;
+  margin:0!important;
+}
+@media(max-width:600px){
+  html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-list,
+  html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-list{
+    max-width:100%!important;
+    gap:5px!important;
+  }
+  html.elven-english-layout #contactInfo .info-grid > .info-tile.hot .contact-phone-row,
+  html[lang="en"] #contactInfo .info-grid > .info-tile.hot .contact-phone-row{
+    grid-template-columns:29px minmax(0,1fr)!important;
+    column-gap:7px!important;
+  }
+}
+</style>
 </head>
 <body>
 <header class="header" id="siteHeader">
