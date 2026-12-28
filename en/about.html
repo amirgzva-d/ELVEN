@@ -2135,18 +2135,22 @@ body.mh-about-page{background:#f3f7f3}
         <article class="mh-story-person" data-mh-reveal>
           <div class="mh-story-portrait"><img src="https://res.cloudinary.com/dqhbyqftq/image/upload/v1784972758/%D8%AD%D8%A7%D8%AC_%D9%82%D8%A7%D8%B3%D9%85_%D9%85%D9%87%D8%A7%D8%AC%D8%B1%DB%8C_sdslbf_zvyrvf.png" alt="The late Hajj Ghasem Mohajeri Khorasani, founder of Mohajer Trading Group" loading="lazy" decoding="async"></div>
           <div class="mh-story-person-content">
-            <span class="mh-story-person-badge">Founder of the Group</span>
-            <h4>The Late Hajj Ghasem Mohajeri Khorasani</h4>
-            <span class="mh-story-person-role">Founder of Mohajer Trading Group International</span>
+            <div class="mh-story-person-heading">
+              <span class="mh-story-person-badge">Founder of the Group</span>
+              <h4>The Late Hajj Ghasem Mohajeri Khorasani</h4>
+              <span class="mh-story-person-role">Founder of Mohajer Trading Group International</span>
+            </div>
             <p>The group's commercial roots go back to 1951, when the late Hajj Ghasem Mohajeri Khorasani began trading leather goods and Karas products in the domestic market. Drawing on his experience, market knowledge, and professional business principles, he laid the foundations for a sustainable and successful enterprise.</p>
           </div>
         </article>
         <article class="mh-story-person" data-mh-reveal>
           <div class="mh-story-portrait"><img src="https://res.cloudinary.com/dqhbyqftq/image/upload/v1784972756/%D9%87%D8%A7%D8%B4%D9%85_%D9%85%D9%87%D8%A7%D8%AC%D8%B1%DB%8C_vdd0bg_vkjrez.png" alt="Mr. Hashem Mohajeri Khorasani, CEO of Mohajer Trading Group" loading="lazy" decoding="async"></div>
           <div class="mh-story-person-content">
-            <span class="mh-story-person-badge">Continuing the Journey and Expanding Exports</span>
-            <h4>Mr. Hashem Mohajeri Khorasani</h4>
-            <span class="mh-story-person-role">CEO of Mohajer Trading Group International</span>
+            <div class="mh-story-person-heading">
+              <span class="mh-story-person-badge">Continuing the Journey and Expanding Exports</span>
+              <h4>Mr. Hashem Mohajeri Khorasani</h4>
+              <span class="mh-story-person-role">CEO of Mohajer Trading Group International</span>
+            </div>
             <p>Building on this legacy, Mr. Hashem Mohajeri Khorasani began expanding the group's specialized export operations in 1995, including in the food sector. Drawing on the experience of previous generations, he broadened the group's presence in international markets.</p>
           </div>
         </article>
@@ -2446,5 +2450,80 @@ document.addEventListener("DOMContentLoaded",()=>{
 </style>
 <script defer src="../assets/elven-language-switch.js?v=20261111-home-nav-canonical-v2"></script>
 <script defer src="../assets/elven-en.js?v=20261111-ltr-nav-filter-v5"></script>
+<style id="mh-about-mobile-founder-card-ltr-order">
+/* English and Russian mobile: text identity left, portrait right, biography below. */
+@media (max-width:780px) {
+  html[lang="en"] body.mh-about-page .mh-story-person,
+  html[lang="ru"] body.mh-about-page .mh-story-person {
+    direction:ltr!important;
+    grid-template-columns:minmax(0,1fr) minmax(104px,34%)!important;
+    grid-template-areas:
+      "heading portrait"
+      "bio bio"!important;
+    column-gap:15px!important;
+    row-gap:14px!important;
+    align-items:center!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-portrait,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-portrait {
+    grid-area:portrait!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-content,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-content {
+    display:contents!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-badge,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-badge {
+    grid-area:heading!important;
+    justify-self:start!important;
+    align-self:center!important;
+    direction:ltr!important;
+    text-align:left!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person h4,
+  html[lang="ru"] body.mh-about-page .mh-story-person h4 {
+    grid-area:heading!important;
+    direction:ltr!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person .mh-story-person-role,
+  html[lang="ru"] body.mh-about-page .mh-story-person .mh-story-person-role {
+    grid-area:heading!important;
+    display:block!important;
+    direction:ltr!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person p,
+  html[lang="ru"] body.mh-about-page .mh-story-person p {
+    grid-area:bio!important;
+    width:100%!important;
+    min-width:0!important;
+    direction:ltr!important;
+    text-align:left!important;
+    margin:0!important;
+    font-size:12.5px!important;
+    line-height:2.05!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media (max-width:390px) {
+  html[lang="en"] body.mh-about-page .mh-story-person,
+  html[lang="ru"] body.mh-about-page .mh-story-person {
+    grid-template-columns:minmax(0,1fr) minmax(96px,34%)!important;
+    column-gap:11px!important;
+    row-gap:11px!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-person p,
+  html[lang="ru"] body.mh-about-page .mh-story-person p {
+    font-size:11.5px!important;
+    line-height:1.95!important;
+  }
+}
+</style>
 </body>
 </html>
