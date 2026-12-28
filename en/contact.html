@@ -1295,6 +1295,54 @@ html[lang="ru"] body .hero-shell .port-art {
     url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
 }
 </style>
+<style id="contact-phone-grid-alignment-en-20261228">
+/* Keep every contact icon in one fixed left column on the English contact card. */
+html[lang="en"] #contactInfo .info-tile.hot .contact-phone-list{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:260px!important;
+  margin-inline:auto!important;
+}
+html[lang="en"] #contactInfo .info-tile.hot .contact-phone-row{
+  display:grid!important;
+  grid-template-columns:31px minmax(0,1fr)!important;
+  column-gap:7px!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  direction:ltr!important;
+  width:100%!important;
+  min-width:0!important;
+  white-space:normal!important;
+}
+html[lang="en"] #contactInfo .info-tile.hot .contact-phone-details{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  direction:ltr!important;
+  text-align:left!important;
+}
+html[lang="en"] #contactInfo .info-tile.hot .contact-person-name,
+html[lang="en"] #contactInfo .info-tile.hot .contact-phone-details .contact-phone-number{
+  direction:ltr!important;
+  text-align:left!important;
+  unicode-bidi:isolate!important;
+  white-space:nowrap!important;
+}
+html[lang="en"] #contactInfo .info-tile.hot .contact-whatsapp-link,
+html[lang="en"] #contactInfo .info-tile.hot .contact-landline-link{
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:start!important;
+}
+</style>
 </head>
 <body>
 <header class="header" id="siteHeader">
