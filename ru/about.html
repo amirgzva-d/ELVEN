@@ -2685,5 +2685,58 @@ document.addEventListener("DOMContentLoaded",()=>{
 }
 </style>
 
+<style id="mh-about-ltr-intro-left-alignment">
+/* English and Russian: align the opening About heading and copy to the left. */
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading,
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy {
+  direction:ltr!important;
+  text-align:left!important;
+}
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading .mh-story-overline,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading .mh-story-overline,
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading h1,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading h1,
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy .mh-story-lead,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy .mh-story-lead,
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy .mh-story-intro-extra,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy .mh-story-intro-extra {
+  direction:ltr!important;
+  text-align:left!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading h1,
+html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading h1 {
+  width:100%!important;
+  max-width:none!important;
+}
+@media (min-width:781px) {
+  html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading,
+  html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-heading {
+    width:100%!important;
+    padding-left:clamp(24px,3.2vw,48px)!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy,
+  html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy {
+    padding-left:clamp(24px,3.2vw,48px)!important;
+    padding-right:0!important;
+    border-left:1px solid rgba(227,189,118,.34)!important;
+    border-right:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:780px) {
+  html[lang="en"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy,
+  html[lang="ru"] body.mh-about-page .mh-story-hero.mh-about-intro .mh-about-intro-copy {
+    border-left:2px solid #c9a35a!important;
+    border-right:1px solid rgba(227,189,118,.16)!important;
+  }
+}
+</style>
+
 </body>
 </html>
