@@ -87,8 +87,8 @@ button{cursor:pointer}
 .info-tile.hot h3,.info-tile.hot p{color:#fff}
 .info-tile a:hover{text-decoration:underline}
 .map-tile,.video-tile{position:relative;overflow:hidden;min-height:204px;border-radius:12px;display:flex;align-items:flex-end;border:1px solid #e4e8e5;isolation:isolate}
-.map-tile{background-color:#e2e5e2;background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3KTuTVGZxFnGuiKvaXWqNmECNgG/d8b41058-db14-4d01-81e3-92f1fbdda614.png');background-size:1536px 1024px;background-position:-768px -665px}
-.video-tile{background-color:#0c3734;background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3KTuTVGZxFnGuiKvaXWqNmECNgG/d8b41058-db14-4d01-81e3-92f1fbdda614.png');background-size:1536px 1024px;background-position:-1159px -665px;justify-content:center}
+.map-tile{background-color:#e2e5e2;background-image:none;background-size:1536px 1024px;background-position:-768px -665px}
+.video-tile{background-color:#0c3734;background-image:none;background-size:1536px 1024px;background-position:-1159px -665px;justify-content:center}
 .map-tile::after,.video-tile::after{content:'';position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(0deg,rgba(0,32,27,.8),transparent)}
 .map-tile .map-link{display:inline-flex;align-items:center;gap:9px;background:#005643;color:#fff;padding:12px 13px;border-radius:0 15px 0 0;font-size:11px;font-weight:800}
 .map-tile .map-link svg{margin-right:7px}
@@ -1285,6 +1285,15 @@ body{background:#f4f6f8}
 
 <link rel="stylesheet" href="../assets/elven-en.css?v=20261111-ltr-nav-filter-v5">
   <link rel="stylesheet" href="../assets/elven-unified-site-header.css?v=20261225-header-height-departments-v3">
+<style id="contact-hero-background-unified-20261228">
+/* One shared hero image for Persian, English, Russian and Arabic locale switching. */
+.hero-shell > .port-art {
+  background-image: linear-gradient(270deg,#013529 0%,rgba(1,53,41,.73) 28%,rgba(0,37,29,.45) 70%,rgba(0,32,26,.75) 100%),url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798174135/4444_ju7cwz.webp") !important;
+  background-repeat: no-repeat,no-repeat !important;
+  background-position: center,center center !important;
+  background-size: cover,cover !important;
+}
+</style>
 </head>
 <body>
 <header class="header" id="siteHeader">
