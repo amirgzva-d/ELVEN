@@ -237,7 +237,7 @@ main>.catalog::after{display:none}
    the customer-supplied replacement image. */
 .tomato-main>.tomato-specifications{padding:32px clamp(14px,4vw,74px) 32px;background:linear-gradient(180deg,#fffcf7,#fff9f1)}
 .tomato-spec-panel{width:100%;max-width:1450px;grid-template-columns:38% minmax(0,62%);min-height:440px;align-items:stretch}
-.tomato-spec-art{min-height:440px;background-color:#f8eee2;background-image:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3KTuTVGZxFnGuiKvaXWqNmECNgG/dc5f79de-3b8e-4ba9-9e7a-cccce4207e87.png");background-position:8% center;background-size:cover;background-repeat:no-repeat;display:block;isolation:isolate}
+.tomato-spec-art{min-height:440px;background-color:#f8eee2;background-image:url("https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469223/5843671870884293923_h1ek9z.webp");background-position:8% center;background-size:cover;background-repeat:no-repeat;display:block;isolation:isolate}
 .tomato-spec-art::before{display:none}
 .tomato-spec-art::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.8))}
 .tomato-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 25px;border-radius:20px;border:1px dashed rgba(145,111,72,.4);background:rgba(255,255,255,.55);color:#9e866b;font-size:12px;font-weight:700;text-align:center}
@@ -719,7 +719,7 @@ main>.catalog::after{display:none}
 </section>
 <section class="spec-section mobile-nutrition-preview tomato-specifications" id="tomato-specifications" aria-labelledby="tomato-spec-title" data-nutrition-label="رب گوجه‌فرنگی">
   <div class="spec-panel tomato-spec-panel" data-reveal>
-    <div class="spec-art tomato-spec-art" role="img" aria-label="رب گوجه‌فرنگی غلیظ در کاسه چوبی همراه با گوجه‌فرنگی تازه و ریحان"><img class="mobile-nutrition-photo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KTuTVGZxFnGuiKvaXWqNmECNgG/dc5f79de-3b8e-4ba9-9e7a-cccce4207e87.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+    <div class="spec-art tomato-spec-art" role="img" aria-label="رب گوجه‌فرنگی غلیظ در کاسه چوبی همراه با گوجه‌فرنگی تازه و ریحان"><img class="mobile-nutrition-photo" src="https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469223/5843671870884293923_h1ek9z.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
   <button type="button" class="mobile-nutrition-toggle" aria-expanded="false" aria-controls="nutritionPreviewContent nutritionPreviewMore" aria-label="دیدن جزئیات رب گوجه‌فرنگی"><span class="mobile-nutrition-toggle__label">دیدن جزئیات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="spec-content tomato-spec-content" id="nutritionPreviewContent">
       <div class="spec-top">
@@ -956,6 +956,13 @@ const chosenDetail=document.getElementById('tomatoProductDetailsText');
 const specSection=document.getElementById('tomato-specifications');
 const specDetails=document.querySelector('.tomato-spec-detail');
 const analysisNote=document.getElementById('tomatoAnalysisNote');
+const specArt=document.querySelector('.tomato-spec-art');
+const specArtImage=specArt?.querySelector('.mobile-nutrition-photo');
+const tomatoAnalysisImages={
+  aseptic:'https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469223/5843671870884293923_h1ek9z.webp',
+  glass:'https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469203/5843671870884293925_ehtft2.webp',
+  can:'https://res.cloudinary.com/dqhbyqftq/image/upload/v1798469203/5843671870884293925_ehtft2.webp'
+};
 const analysisCells=[...document.querySelectorAll('.tomato-spec-grid .tomato-nutrition-stat')];
 const analysisKeys=['brix','viscosity','ph','color','salt','organoleptic','seedSkin','bacteria','moldYeast'];
 const tomatoDescriptions={
@@ -1012,6 +1019,11 @@ const tomatoAnalyses={aseptic:{...asepticValues},glass:{...sharedValues},can:{..
 function showTomatoAnalysis(kind,initial=false){
   const description=tomatoDescriptions[kind], values=tomatoAnalyses[kind];
   if(!description||!values||!specSection)return;
+  const analysisImage=tomatoAnalysisImages[kind];
+  if(specArt&&analysisImage){
+    specArt.style.backgroundImage='url("'+analysisImage+'")';
+    if(specArtImage)specArtImage.src=analysisImage;
+  }
   if(chosenName)chosenName.textContent=description[0];
   if(chosenTitle)chosenTitle.textContent=description[1]+': ';
   if(chosenDetail)chosenDetail.textContent=description[2];
