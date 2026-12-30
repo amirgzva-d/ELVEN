@@ -1173,3 +1173,30 @@
     stroke: none !important;
   }
 }
+
+
+/* FINAL PRODUCT-FOOTER EMAIL ICON OVERRIDE:
+   keep the envelope stroke navy on the white button, not corporate green. */
+@media (min-width: 901px) {
+  html.elven-product-footer-blue body footer.site-footer .desktop-footer-strip
+  .desktop-footer-social > a.desktop-footer-email,
+  html.elven-product-footer-blue body footer.site-footer .desktop-footer-strip
+  .desktop-footer-social > a.desktop-footer-email:visited {
+    background-color: #ffffff !important;
+    color: #102e60 !important;
+    -webkit-text-fill-color: #102e60 !important;
+  }
+
+  html.elven-product-footer-blue body footer.site-footer .desktop-footer-strip
+  .desktop-footer-social > a.desktop-footer-email > svg,
+  html.elven-product-footer-blue body footer.site-footer .desktop-footer-strip
+  .desktop-footer-social > a.desktop-footer-email > svg rect,
+  html.elven-product-footer-blue body footer.site-footer .desktop-footer-strip
+  .desktop-footer-social > a.desktop-footer-email > svg path {
+    color: #102e60 !important;
+    fill: none !important;
+    stroke: #102e60 !important;
+    stroke-width: 1.9 !important;
+    opacity: 1 !important;
+  }
+}
