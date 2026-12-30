@@ -13,7 +13,8 @@
       '<a class="footer-social-link footer-social-link--whatsapp footer-social-link--whatsapp-primary" href="https://wa.me/989153028367" target="_blank" rel="noopener noreferrer" aria-label="واتساپ محمد مهاجری" title="واتساپ محمد مهاجری">' + whatsappIcon + '</a>',
       '<a class="footer-social-link footer-social-link--whatsapp footer-social-link--whatsapp-secondary" href="https://wa.me/989155551965" target="_blank" rel="noopener noreferrer" aria-label="واتساپ علیرضا تهرانی" title="واتساپ علیرضا تهرانی">' + whatsappIcon + '</a>',
       '<a class="footer-social-link footer-social-link--instagram" href="https://www.instagram.com/mohajer_trading_group?dlrf=NXNwN2F2NjR3enRj" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام بازرگانی مهاجر" title="اینستاگرام">' + instagramIcon + '</a>',
-      '<span class="footer-social-link footer-social-link--linkedin" role="img" aria-label="لینکدین؛ آدرس رسمی هنوز ثبت نشده" title="لینکدین — آدرس رسمی مورد نیاز">' + linkedinIcon + '</span>'
+      '<a class="footer-social-link footer-social-link--linkedin" href="https://www.linkedin.com/in/mohammad-mohajeri-80319115a?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" aria-label="پروفایل لینکدین محمد مهاجری" title="LinkedIn — Mohammad Mohajeri">' + linkedinIcon + '</a>',
+      '<a class="footer-social-link footer-social-link--linkedin" href="https://www.linkedin.com/in/alireza-tehrani-927aa0204?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="پروفایل لینکدین علیرضا تهرانی" title="LinkedIn — Alireza Tehrani">' + linkedinIcon + '</a>'
     ].join('');
   }
 
@@ -230,6 +231,26 @@
     });
   }
 
+  function ensureDesktopStripLinkedInLinks() {
+    document.querySelectorAll('.desktop-footer-social .desktop-footer-linkedin[role="img"]').forEach(function (placeholder) {
+      var makeLink = function (href, label, title) {
+        var link = document.createElement('a');
+        link.className = placeholder.className;
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', label);
+        link.title = title;
+        link.innerHTML = linkedinIcon;
+        return link;
+      };
+      var first = makeLink('https://www.linkedin.com/in/mohammad-mohajeri-80319115a?utm_source=share_via&utm_content=profile&utm_medium=member_ios', 'پروفایل لینکدین محمد مهاجری', 'LinkedIn — Mohammad Mohajeri');
+      var second = makeLink('https://www.linkedin.com/in/alireza-tehrani-927aa0204?utm_source=share_via&utm_content=profile&utm_medium=member_android', 'پروفایل لینکدین علیرضا تهرانی', 'LinkedIn — Alireza Tehrani');
+      placeholder.parentNode.replaceChild(first, placeholder);
+      first.insertAdjacentElement('afterend', second);
+    });
+  }
+
   function init() {
     /* Give the dedicated contact page the same four-column desktop footer.
        Keep its original classes so the approved mobile footer remains in control on phones. */
@@ -245,6 +266,7 @@
       row.setAttribute('aria-label', 'شبکه‌های اجتماعی');
     });
 
+    ensureDesktopStripLinkedInLinks();
     normalizeSiteNavigationLinks();
     bindHomeMenuNavigation();
     ensureBackToTop();
