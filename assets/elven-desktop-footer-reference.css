@@ -581,3 +581,403 @@
     background: #f2f6fc !important;
   }
 }
+
+
+/* =========================================================
+   MOHAJER FOOTER — layout aligned to the latest reference.
+   Desktop only: keep the mobile footer and all page content intact.
+   ========================================================= */
+@media (min-width: 901px) {
+  footer.site-footer {
+    height: auto !important;
+    min-height: 154px !important;
+    padding: 17px clamp(14px, 1.8vw, 32px) !important;
+  }
+
+  footer .desktop-footer-strip {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 1800px !important;
+    min-height: 116px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    grid-template-columns:
+      minmax(210px, 1.05fr)
+      minmax(385px, 1.65fr)
+      minmax(280px, 1.2fr)
+      minmax(240px, 1.2fr) !important;
+    grid-template-areas: "social contacts nav brand" !important;
+    align-items: center !important;
+    gap: 0 !important;
+    direction: ltr !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-social {
+    grid-area: social !important;
+    position: relative !important;
+    display: flex !important;
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 96px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    margin: 0 14px 0 0 !important;
+    padding: 18px 12px 8px !important;
+    border: 1px solid #28a866 !important;
+    border-radius: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-social-caption {
+    display: block !important;
+    position: absolute !important;
+    top: -12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    padding: 0 11px !important;
+    background: #003b2c !important;
+    color: #fff !important;
+    font-family: var(--fa, Tahoma, sans-serif) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.6 !important;
+    white-space: nowrap !important;
+  }
+
+  .desktop-footer-social .desktop-footer-social-link {
+    display: inline-flex !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    color: #07543e !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-social .desktop-footer-social-link svg {
+    display: block !important;
+    flex: 0 0 23px !important;
+    width: 23px !important;
+    height: 23px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+  }
+
+  .desktop-footer-social .desktop-footer-email {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    color: #07543e !important;
+    font-size: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .desktop-footer-social .desktop-footer-email span {
+    display: none !important;
+  }
+
+  .desktop-footer-social .desktop-footer-email svg {
+    flex: 0 0 23px !important;
+    width: 23px !important;
+    height: 23px !important;
+    stroke: currentColor !important;
+  }
+
+  .desktop-footer-contacts {
+    grid-area: contacts !important;
+    display: flex !important;
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-left: 1px solid rgba(221,242,228,.28) !important;
+    border-right: 1px solid rgba(221,242,228,.28) !important;
+    box-sizing: border-box !important;
+    direction: rtl !important;
+  }
+
+  .desktop-footer-person-card {
+    display: flex !important;
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    min-height: 72px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    padding: 0 9px !important;
+    box-sizing: border-box !important;
+    direction: rtl !important;
+  }
+
+  .desktop-footer-person-card + .desktop-footer-person-card {
+    border-right: 1px solid rgba(221,242,228,.22) !important;
+  }
+
+  .desktop-footer-person-card > .desktop-footer-person {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  .desktop-footer-person-card > .desktop-footer-person strong {
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+  }
+
+  .desktop-footer-person-card > .desktop-footer-person > span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  .desktop-footer-person-card > .desktop-footer-person > span svg {
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .desktop-footer-person-social {
+    display: flex !important;
+    flex: 0 0 31px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-social-link {
+    display: inline-flex !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-person-whatsapp {
+    background: #20c768 !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-person-linkedin {
+    background: #0a66c2 !important;
+    cursor: default !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-social-link svg {
+    display: block !important;
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    fill: none !important;
+    stroke: #fff !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-person-linkedin svg,
+  .desktop-footer-person-social .desktop-footer-person-linkedin svg path,
+  .desktop-footer-person-social .desktop-footer-person-linkedin svg rect,
+  .desktop-footer-person-social .desktop-footer-person-linkedin svg circle {
+    fill: #fff !important;
+    stroke: #fff !important;
+  }
+
+  .desktop-footer-nav {
+    grid-area: nav !important;
+    display: flex !important;
+    flex: none !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 7px !important;
+    direction: rtl !important;
+    white-space: nowrap !important;
+  }
+
+  .desktop-footer-nav a {
+    gap: 5px !important;
+    padding: 8px 9px !important;
+    font-size: 12px !important;
+  }
+
+  .desktop-footer-nav a svg {
+    flex-basis: 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .desktop-footer-brand {
+    grid-area: brand !important;
+    display: flex !important;
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    margin: 0 !important;
+    padding: 0 0 0 15px !important;
+    border-left: 1px solid rgba(221,242,228,.24) !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-footer-brand strong {
+    font-size: 16px !important;
+  }
+
+  .desktop-footer-brand p {
+    max-width: 100% !important;
+    font-size: 10.5px !important;
+  }
+}
+
+/* Compact desktop/tablet: put navigation on a second row, keep all four groups visible. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  footer.site-footer {
+    min-height: 188px !important;
+    padding: 12px 16px !important;
+  }
+
+  footer .desktop-footer-strip {
+    grid-template-columns: minmax(175px, .95fr) minmax(330px, 1.55fr) minmax(220px, 1.05fr) !important;
+    grid-template-areas:
+      "social contacts brand"
+      "nav nav nav" !important;
+    row-gap: 10px !important;
+    min-height: 160px !important;
+  }
+
+  .desktop-footer-social {
+    min-height: 78px !important;
+    gap: 9px !important;
+    margin-right: 8px !important;
+    padding: 15px 7px 6px !important;
+  }
+
+  .desktop-footer-social .desktop-footer-social-link,
+  .desktop-footer-social .desktop-footer-email {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    border-radius: 10px !important;
+  }
+
+  .desktop-footer-social .desktop-footer-social-link svg,
+  .desktop-footer-social .desktop-footer-email svg {
+    flex-basis: 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .desktop-footer-social-caption {
+    font-size: 10px !important;
+  }
+
+  .desktop-footer-contacts {
+    min-height: 76px !important;
+  }
+
+  .desktop-footer-person-card {
+    gap: 5px !important;
+    padding: 0 5px !important;
+  }
+
+  .desktop-footer-person-card > .desktop-footer-person strong,
+  .desktop-footer-person-card > .desktop-footer-person > span {
+    font-size: 10px !important;
+  }
+
+  .desktop-footer-person-social {
+    flex-basis: 26px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    gap: 4px !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-social-link {
+    flex-basis: 25px !important;
+    width: 25px !important;
+    min-width: 25px !important;
+    height: 25px !important;
+    min-height: 25px !important;
+  }
+
+  .desktop-footer-person-social .desktop-footer-social-link svg {
+    flex-basis: 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .desktop-footer-brand {
+    display: flex !important;
+    min-height: 76px !important;
+    padding-left: 8px !important;
+  }
+
+  .desktop-footer-brand strong {
+    font-size: 13px !important;
+  }
+
+  .desktop-footer-brand p {
+    font-size: 9px !important;
+  }
+
+  .desktop-footer-nav {
+    grid-column: 1 / -1 !important;
+    justify-content: center !important;
+    padding-top: 6px !important;
+    border-top: 1px solid rgba(221,242,228,.18) !important;
+  }
+}
+
