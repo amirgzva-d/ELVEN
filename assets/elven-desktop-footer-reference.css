@@ -1058,3 +1058,56 @@
     opacity: 1 !important;
   }
 }
+
+
+/* =========================================================
+   PRODUCT NAVY FOOTER — bring highlighted controls into the
+   same blue palette as the product footer. Non-product pages
+   and the green corporate footer are deliberately unaffected.
+   ========================================================= */
+@media (min-width: 901px) {
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social {
+    border-color: rgba(113, 164, 220, .78) !important;
+  }
+
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social-caption {
+    background: #0a2349 !important;
+    color: #f7fbff !important;
+  }
+
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social a.desktop-footer-email,
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social a.desktop-footer-email:visited {
+    background: #ffffff !important;
+    border-color: rgba(16, 46, 96, .24) !important;
+    color: #102e60 !important;
+    -webkit-text-fill-color: #102e60 !important;
+  }
+
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social a.desktop-footer-email svg,
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social a.desktop-footer-email svg rect,
+  html.elven-product-footer-blue footer.site-footer .desktop-footer-social a.desktop-footer-email svg path {
+    color: #102e60 !important;
+    fill: none !important;
+    stroke: #102e60 !important;
+    stroke-width: 1.9 !important;
+    opacity: 1 !important;
+  }
+
+  html.elven-product-footer-blue #backTop.back-top,
+  html.elven-product-footer-blue .elven-desktop-back-top,
+  html.elven-product-footer-blue .back-top {
+    border-color: rgba(255, 255, 255, .62) !important;
+    background: #102e60 !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 14px rgba(16, 46, 96, .28) !important;
+  }
+
+  html.elven-product-footer-blue #backTop.back-top:hover,
+  html.elven-product-footer-blue .elven-desktop-back-top:hover,
+  html.elven-product-footer-blue .back-top:hover {
+    border-color: rgba(255, 255, 255, .82) !important;
+    background: #1b4c83 !important;
+    color: #ffffff !important;
+    box-shadow: 0 7px 17px rgba(16, 46, 96, .34) !important;
+  }
+}
