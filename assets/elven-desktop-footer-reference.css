@@ -981,3 +981,45 @@
   }
 }
 
+
+
+/* =========================================================
+   ICON COLOR REPAIR — explicit brand colors for the desktop
+   footer. Prevent inherited white/currentColor from blanking
+   the email and LinkedIn glyphs on white/blue button surfaces.
+   ========================================================= */
+@media (min-width: 901px) {
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-social a.desktop-footer-email,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-social a.desktop-footer-email:visited {
+    background: #ffffff !important;
+    color: #07543e !important;
+    -webkit-text-fill-color: #07543e !important;
+  }
+
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-social a.desktop-footer-email svg,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-social a.desktop-footer-email svg rect,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-social a.desktop-footer-email svg path {
+    color: #07543e !important;
+    fill: none !important;
+    stroke: #07543e !important;
+    stroke-width: 1.9 !important;
+    opacity: 1 !important;
+  }
+
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin:visited {
+    background: #0a66c2 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin svg,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin svg circle,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin svg rect,
+  html body footer.site-footer .desktop-footer-strip .desktop-footer-contacts .desktop-footer-person-social a.desktop-footer-person-linkedin svg path {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: none !important;
+    opacity: 1 !important;
+  }
+}
