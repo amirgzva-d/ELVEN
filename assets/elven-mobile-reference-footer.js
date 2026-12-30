@@ -84,18 +84,30 @@
         instagramLink.title='اینستاگرام';
         instagramLink.innerHTML=instagramIcon;
 
-        var linkedinLink=document.createElement('span');
-        linkedinLink.className='footer-social-link footer-social-link--linkedin';
-        linkedinLink.setAttribute('role','img');
-        linkedinLink.setAttribute('aria-label','لینکدین؛ آدرس رسمی هنوز ثبت نشده');
-        linkedinLink.title='لینکدین — آدرس رسمی مورد نیاز';
-        linkedinLink.innerHTML=linkedinIcon;
+        var linkedinMohammad=document.createElement('a');
+        linkedinMohammad.className='footer-social-link footer-social-link--linkedin';
+        linkedinMohammad.href='https://www.linkedin.com/in/mohammad-mohajeri-80319115a?utm_source=share_via&utm_content=profile&utm_medium=member_ios';
+        linkedinMohammad.target='_blank';
+        linkedinMohammad.rel='noopener noreferrer';
+        linkedinMohammad.setAttribute('aria-label','پروفایل لینکدین محمد مهاجری');
+        linkedinMohammad.title='LinkedIn — Mohammad Mohajeri';
+        linkedinMohammad.innerHTML=linkedinIcon;
+
+        var linkedinAlireza=document.createElement('a');
+        linkedinAlireza.className='footer-social-link footer-social-link--linkedin';
+        linkedinAlireza.href='https://www.linkedin.com/in/alireza-tehrani-927aa0204?utm_source=share_via&utm_content=profile&utm_medium=member_android';
+        linkedinAlireza.target='_blank';
+        linkedinAlireza.rel='noopener noreferrer';
+        linkedinAlireza.setAttribute('aria-label','پروفایل لینکدین علیرضا تهرانی');
+        linkedinAlireza.title='LinkedIn — Alireza Tehrani';
+        linkedinAlireza.innerHTML=linkedinIcon;
 
         /* DOM order is reversed by the RTL flex row to match the reference:
            Instagram, LinkedIn, WhatsApp, WhatsApp from left to right. */
         mobileSocial.appendChild(whatsappPrimary);
         mobileSocial.appendChild(whatsappSecondary);
-        mobileSocial.appendChild(linkedinLink);
+        mobileSocial.appendChild(linkedinMohammad);
+        mobileSocial.appendChild(linkedinAlireza);
         mobileSocial.appendChild(instagramLink);
         container.appendChild(mobileSocial);
       } else container.remove();
