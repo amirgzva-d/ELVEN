@@ -1539,3 +1539,24 @@
     background: #f2f6fc !important;
   }
 }
+
+
+/* Product-page back-to-top control follows the navy footer palette. */
+@media (min-width: 901px) {
+  html.elven-product-footer-blue #backTop.back-top,
+  html.elven-product-footer-blue .elven-desktop-back-top,
+  html.elven-product-footer-blue .back-top {
+    border-color: rgba(255,255,255,.62) !important;
+    background: #102e60 !important;
+    color: #fff !important;
+    box-shadow: 0 5px 14px rgba(16,46,96,.28) !important;
+  }
+  html.elven-product-footer-blue #backTop.back-top:hover,
+  html.elven-product-footer-blue .elven-desktop-back-top:hover,
+  html.elven-product-footer-blue .back-top:hover {
+    border-color: rgba(255,255,255,.82) !important;
+    background: #1b4c83 !important;
+    color: #fff !important;
+    box-shadow: 0 7px 17px rgba(16,46,96,.34) !important;
+  }
+}
