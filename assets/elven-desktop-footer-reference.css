@@ -1111,3 +1111,65 @@
     box-shadow: 0 7px 17px rgba(16, 46, 96, .34) !important;
   }
 }
+
+
+/* GREEN CORPORATE FOOTER — make LinkedIn tiles match the other
+   white social buttons on non-product pages. Navy product pages
+   keep their dedicated blue LinkedIn treatment above. */
+@media (min-width: 901px) {
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:visited {
+    background: #ffffff !important;
+    border: 0 !important;
+    color: #07543e !important;
+    -webkit-text-fill-color: #07543e !important;
+    cursor: pointer !important;
+  }
+
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin svg,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin svg circle,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin svg rect,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin svg path {
+    color: #07543e !important;
+    fill: #07543e !important;
+    stroke: none !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:hover {
+    background: #f3fbf6 !important;
+    color: #00634b !important;
+    -webkit-text-fill-color: #00634b !important;
+  }
+
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:hover svg,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:hover svg circle,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:hover svg rect,
+  html:not(.elven-product-footer-blue) body footer.site-footer
+  .desktop-footer-strip .desktop-footer-contacts
+  .desktop-footer-person-social a.desktop-footer-person-linkedin:hover svg path {
+    color: #00634b !important;
+    fill: #00634b !important;
+    stroke: none !important;
+  }
+}
